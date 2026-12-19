@@ -21,6 +21,7 @@ func _ready() -> void:
 	bg.color = Color(0.03, 0.1, 0.12, 0.92)
 	UiKit.full_rect(bg)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bg.show_behind_parent = true  # The map itself is drawn in _draw, above this backdrop.
 	add_child(bg)
 	var side := VBoxContainer.new()
 	UiKit.anchor(side, 1.0, 0.0, Vector2(-330, 30), Vector2(300, 0))

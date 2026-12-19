@@ -85,7 +85,7 @@ static func panel() -> PanelContainer:
 
 
 static func full_rect(c: Control) -> Control:
-	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return c
 
 

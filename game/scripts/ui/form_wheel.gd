@@ -100,6 +100,8 @@ func _process(_delta: float) -> void:
 	var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	if stick.length() > 0.4:
 		cursor = stick.normalized() * RADIUS
+	position = Vector2.ZERO
+	size = get_viewport_rect().size
 	var c := size * 0.5
 	var n := _items.size()
 	selected = -1
@@ -122,9 +124,11 @@ func _process(_delta: float) -> void:
 	else:
 		_center.text = "Cancel"
 		_detail.text = "Move the mouse or right stick to choose. Release in the centre to cancel. Right-click for the full catalogue."
+	queue_redraw()
 
 
 func _draw() -> void:
-	var c := size * 0.5
+	var c := get_viewport_rect().size * 0.5
+	draw_circle(c, RADIUS + 70.0, Color(0.05, 0.08, 0.1, 0.55))
 	draw_arc(c, DEADZONE, 0, TAU, 32, UiKit.ACCENT, 2.0)
 	draw_arc(c, RADIUS, 0, TAU, 64, Color(0.72, 0.95, 0.29, 0.3), 2.0)

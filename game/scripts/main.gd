@@ -183,6 +183,12 @@ func _resume_play() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+func _process(_delta: float) -> void:
+	# Full-screen menus hide the HUD so nothing bleeds through their panels.
+	if world != null and hud != null and not is_instance_valid(prologue):
+		hud.visible = not _any_menu_open()
+
+
 func _any_menu_open() -> bool:
 	return (catalogue and catalogue.visible) or (team and team.visible) or (map and map.visible) \
 		or (pause_menu and pause_menu.visible) or settings_menu.visible or is_instance_valid(prologue)
@@ -245,6 +251,8 @@ func _run_screenshot() -> void:
 		DevScenarios.apply_flags(sc)
 		_start_world()
 		world.restore_from_state()
+		for i in 20:
+			await get_tree().physics_frame
 		DevScenarios.stage(sc, self)
 	for i in 50:
 		await get_tree().process_frame

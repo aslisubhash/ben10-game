@@ -47,7 +47,7 @@ static func stage(sc: String, main: Node) -> void:
 		"escort":
 			GameState.set_team("tess", "jax")
 			w.apply_team()
-			p.teleport(Vector3(-6.5, 0, 8))
+			p.teleport(Vector3(-4.5, 0, 10.5))
 			p.yaw = -0.6
 			p.pitch = -0.05
 		"race":
