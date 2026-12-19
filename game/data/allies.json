@@ -1,0 +1,74 @@
+{
+ "schema": 1,
+ "allies": [
+  {
+   "id": "jax", "name": "Jax", "unlock_level": 1, "color": "#3a7a3a", "accent": "#b8f24a",
+   "can_transform": true,
+   "assist": {"id": "jax.distraction", "name": "Short distraction", "kind": "distract"},
+   "moves": [
+    {"id": "jax.baton", "name": "Baton strike", "slot": "primary", "unlock_level": 1, "executor": "melee", "damage": 12, "range_m": 2.2, "interval_s": 0.45, "cooldown_s": 0.45},
+    {"id": "jax.vault", "name": "Vault", "slot": "travel", "unlock_level": 1, "executor": "vault", "cooldown_s": 0.0},
+    {"id": "jax.scanner", "name": "Scanner", "slot": "utility", "unlock_level": 2, "executor": "scanner", "cooldown_s": 3.0, "range_m": 30},
+    {"id": "jax.stun_puck", "name": "Stun puck", "slot": "secondary", "unlock_level": 3, "executor": "projectile", "damage": 6, "range_m": 18, "speed": 30, "control": "stun", "cooldown_s": 5.0},
+    {"id": "jax.team_rally", "name": "Team rally", "slot": "burst", "unlock_level": 4, "executor": "rally", "heal": 25, "cooldown_s": 20.0}
+   ],
+   "field_check": "Scan the same clue twice and count one discovery."
+  },
+  {
+   "id": "tess", "name": "Tess", "unlock_level": 3, "color": "#2a3a6a", "accent": "#b06aff",
+   "can_transform": false,
+   "assist": {"id": "tess.shield_leader", "name": "Shield the leader", "kind": "shield"},
+   "moves": [
+    {"id": "tess.mana_bolt", "name": "Mana bolt", "slot": "primary", "unlock_level": 3, "executor": "projectile", "damage": 9, "range_m": 22, "speed": 38, "interval_s": 0.4, "cooldown_s": 0.4},
+    {"id": "tess.mana_shield", "name": "Directional shield", "slot": "secondary", "unlock_level": 3, "executor": "mana_shield", "cooldown_s": 0.0},
+    {"id": "tess.mana_step", "name": "Mana step", "slot": "travel", "unlock_level": 3, "executor": "mana_step", "cooldown_s": 1.0},
+    {"id": "tess.mana_bridge", "name": "Mana bridge", "slot": "utility", "unlock_level": 4, "executor": "raise_bridge", "target_tag": "bridge_socket", "cooldown_s": 3.0},
+    {"id": "tess.binding_ring", "name": "Binding ring", "slot": "burst", "unlock_level": 5, "executor": "burst", "damage": 0, "range_m": 7, "control": "root", "cooldown_s": 20.0}
+   ],
+   "later": [{"level": 6, "name": "Protective dome", "note": "Assist becomes a dome around leader and partner."}],
+   "field_check": "A rear attack bypasses the front shield."
+  },
+  {
+   "id": "hal", "name": "Grandpa Hal", "unlock_level": 6, "color": "#a83a3a", "accent": "#f0e0c0",
+   "can_transform": false,
+   "assist": {"id": "hal.mark_retreat", "name": "Mark a safe retreat", "kind": "retreat"},
+   "moves": [
+    {"id": "hal.blaster", "name": "Ranger blaster", "slot": "primary", "unlock_level": 6, "executor": "projectile", "damage": 9, "range_m": 22, "speed": 42, "interval_s": 0.4, "cooldown_s": 0.4},
+    {"id": "hal.roll", "name": "Roll", "slot": "travel", "unlock_level": 6, "executor": "roll", "cooldown_s": 0.8},
+    {"id": "hal.mark_evac", "name": "Mark evacuation point", "slot": "utility", "unlock_level": 6, "executor": "mark_evac", "cooldown_s": 3.0},
+    {"id": "hal.field_repair", "name": "Field repair", "slot": "secondary", "unlock_level": 7, "executor": "unimplemented", "cooldown_s": 5.0},
+    {"id": "hal.pulse_trap", "name": "Pulse trap", "slot": "burst", "unlock_level": 8, "executor": "unimplemented", "cooldown_s": 20.0}
+   ],
+   "later": [{"level": 9, "name": "Rig support", "note": "Repair one console and persist it after travel."}],
+   "field_check": "Repair one console and persist it after travel."
+  },
+  {
+   "id": "dax", "name": "Dax", "unlock_level": 12, "color": "#2a2a2a", "accent": "#8a8a9a",
+   "can_transform": false,
+   "assist": {"id": "dax.draw_fire", "name": "Draw fire", "kind": "taunt"},
+   "moves": [
+    {"id": "dax.absorb", "name": "Absorb stone or metal", "slot": "utility", "unlock_level": 12, "executor": "unimplemented", "cooldown_s": 3.0},
+    {"id": "dax.hard_fist", "name": "Hardened fist", "slot": "primary", "unlock_level": 12, "executor": "unimplemented", "cooldown_s": 0.45},
+    {"id": "dax.charge", "name": "Shoulder-charge", "slot": "travel", "unlock_level": 12, "executor": "unimplemented", "cooldown_s": 1.0},
+    {"id": "dax.shape_tool", "name": "Shape a tool", "slot": "secondary", "unlock_level": 13, "executor": "unimplemented", "cooldown_s": 5.0},
+    {"id": "dax.armour_slam", "name": "Armour slam", "slot": "burst", "unlock_level": 14, "executor": "unimplemented", "cooldown_s": 20.0}
+   ],
+   "later": [{"level": 15, "name": "Reinforced guard", "note": "Replacing stone with metal clears the old modifier."}],
+   "field_check": "Replacing stone with metal clears the old modifier."
+  },
+  {
+   "id": "orin", "name": "Orin", "unlock_level": 21, "color": "#2a5a6a", "accent": "#3af0d0",
+   "can_transform": false,
+   "assist": {"id": "orin.snare", "name": "Snare nearest attacker", "kind": "snare"},
+   "moves": [
+    {"id": "orin.tool_shot", "name": "Multi-tool shot", "slot": "primary", "unlock_level": 21, "executor": "unimplemented", "cooldown_s": 0.4},
+    {"id": "orin.grapple", "name": "Grapple", "slot": "travel", "unlock_level": 21, "executor": "unimplemented", "cooldown_s": 1.0},
+    {"id": "orin.staff", "name": "Staff strike", "slot": "secondary", "unlock_level": 21, "executor": "unimplemented", "cooldown_s": 5.0},
+    {"id": "orin.tether", "name": "Tether gadget", "slot": "utility", "unlock_level": 22, "executor": "unimplemented", "cooldown_s": 3.0},
+    {"id": "orin.stun_bow", "name": "Stun bow", "slot": "burst", "unlock_level": 23, "executor": "unimplemented", "cooldown_s": 20.0}
+   ],
+   "later": [{"level": 24, "name": "Multi-target snare", "note": "Releasing a grapple over water chooses a safe exit."}],
+   "field_check": "Releasing a grapple over water chooses a safe exit."
+  }
+ ]
+}

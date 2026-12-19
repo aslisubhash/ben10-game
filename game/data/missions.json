@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "xp_per_objective": 100,
+ "side_rescue_xp": 25,
+ "side_rescue_count": 24,
+ "chapters": [
+  {"id": "ch01", "entry": 1,  "name": "Stranded bus", "objectives": ["Cut power", "Brace the bus", "Escort three people", "Race the line", "Stop the sentry"], "playable": true},
+  {"id": "ch02", "entry": 6,  "name": "Lost signal", "objectives": ["Track prints", "Seal a main", "Dive for a key", "Hijack a lift", "Reveal the thief"]},
+  {"id": "ch03", "entry": 11, "name": "Root cause", "objectives": ["Roll downhill", "Grow a ladder", "Tune a lock", "Bind a tower", "Restart its coil"]},
+  {"id": "ch04", "entry": 16, "name": "Double shift", "objectives": ["Clear rubble", "Split at plates", "Scan a seal", "Grow cover", "Sync receivers"]},
+  {"id": "ch05", "entry": 21, "name": "Sky freight", "objectives": ["Move a crate", "Chase a glider", "Chill a vent", "Deflect light", "Solve a relay"]},
+  {"id": "ch06", "entry": 26, "name": "Under glass", "objectives": ["Swing across", "Drain a lab", "Enter a chip", "Align rails", "Free the crew"]},
+  {"id": "ch07", "entry": 31, "name": "Flood line", "objectives": ["Fill a tank", "Follow power", "Tunnel out", "Turn a fan", "Vent the furnace"]},
+  {"id": "ch08", "entry": 36, "name": "False trail", "objectives": ["Carry a scout", "Hide", "Restore a battery", "Consume scrap", "Stop a clock"]},
+  {"id": "ch09", "entry": 41, "name": "Rail yard", "objectives": ["Build a lift", "Divert a shot", "Bridge a gap", "Orbit cargo", "Spring a latch"]},
+  {"id": "ch10", "entry": 46, "name": "Thin ice", "objectives": ["Cross ice", "Roll a ball", "Clear a drain", "Read a dream", "Tow a gondola"]},
+  {"id": "ch11", "entry": 51, "name": "Night watch", "objectives": ["Brace a door", "Counter a guard", "Clear a post", "Tow a wing", "Pull a lever"]},
+  {"id": "ch12", "entry": 56, "name": "Blackout", "objectives": ["Link wires", "Feed a core", "Vent fog", "Trace a patrol", "Wash a grate"]},
+  {"id": "ch13", "entry": 61, "name": "Second city", "objectives": ["Cut a pipe", "Raise a door", "Build a conductor", "Split weights", "Link nodes"]},
+  {"id": "ch14", "entry": 66, "name": "Trial run", "objectives": ["Hunt two trails", "Grind locks", "Plant pods", "Tune discs", "Break armour"]},
+  {"id": "ch15", "entry": 71, "name": "Last light", "objectives": ["Sling cargo", "Freeze a vent", "Hold the span", "Fly to the crown", "Stop the tear"]}
+ ],
+ "epilogues": [
+  {"id": "ep01", "name": "Restore the Market", "xp": 100},
+  {"id": "ep02", "name": "Reopen the Observatory", "xp": 100}
+ ],
+ "stranded_bus": [
+  {"id": "bus.prologue", "title": "Tag a safe landing", "prerequisites": [], "reward_id": "", "xp": 0,
+   "steps": "Move the rescue camera to the bus and tag the safe landing.", "alternate_route": "Skip tutorial", "checkpoint": "south_start"},
+  {"id": "bus.cut_power", "title": "Cut power to the tram line", "prerequisites": ["bus.prologue"], "reward_id": "reward.bus.cut_power", "xp": 100,
+   "steps": "Hit both exposed fuse caps with a ranged attack.", "alternate_route": "Walk to the manual breaker on the west street.", "checkpoint": "south_start"},
+  {"id": "bus.brace", "title": "Brace the bus", "prerequisites": ["bus.cut_power"], "reward_id": "reward.bus.brace", "xp": 100,
+   "steps": "Melt the bridge latch, then land a heavy strike on the support pad.", "alternate_route": "Pull the latch lever on the maintenance path, then crank the hand winch.", "checkpoint": "south_bridge"},
+  {"id": "bus.escort", "title": "Escort three passengers", "prerequisites": ["bus.brace"], "reward_id": "reward.bus.escort", "xp": 100,
+   "steps": "Hold a shield over the walkway while the passengers cross.", "alternate_route": "Extend the canopy with the lever on the south bank.", "checkpoint": "south_bridge"},
+  {"id": "bus.race", "title": "Race the line", "prerequisites": ["bus.escort"], "reward_id": "reward.bus.race", "xp": 100,
+   "steps": "Run through three gates in 20 seconds.", "alternate_route": "Choose the untimed checkpoint route at the start pad.", "checkpoint": "race_start"},
+  {"id": "bus.sentry", "title": "Stop the sentry", "prerequisites": ["bus.race"], "reward_id": "reward.bus.sentry", "xp": 100,
+   "steps": "Raise a crystal bridge over the reflector pad to return the beam.", "alternate_route": "Crank the reflector pad by hand.", "checkpoint": "north_road"}
+ ]
+}

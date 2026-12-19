@@ -1,0 +1,5731 @@
+{
+ "schema": 1,
+ "max_level": 78,
+ "forms": [
+  {
+   "id": "cinder",
+   "name": "Cinder",
+   "level": 1,
+   "rig_family": "humanoid",
+   "color": "#e8662a",
+   "accent": "#fff2c4",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "energy",
+    "control"
+   ],
+   "passive_id": "cinder.passive",
+   "passive": "Heat immunity. A hit places one burn stack. Water clears it and stops the jet.",
+   "visual_cue": "Orange comet, white core.",
+   "acceptance_test": "The seam opens once, even under sustained fire.",
+   "slots": {
+    "primary": {
+     "id": "cinder.fire_bolt",
+     "name": "Fire bolt",
+     "slot": "primary",
+     "unlock_level": 1,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22,
+     "executor": "projectile",
+     "cue_id": "cue.cinder.primary",
+     "damage": 9,
+     "interval_s": 0.4,
+     "status": "burn",
+     "speed": 40
+    },
+    "travel": {
+     "id": "cinder.jet_hop",
+     "name": "Jet hop",
+     "slot": "travel",
+     "unlock_level": 1,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "jet_hop",
+     "cue_id": "cue.cinder.travel",
+     "lift": 9.0
+    },
+    "utility": {
+     "id": "cinder.melt_a_marked_seam",
+     "name": "Melt a marked seam",
+     "slot": "utility",
+     "unlock_level": 2,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "melt_seam",
+     "cue_id": "cue.cinder.utility",
+     "target_tag": "meltable"
+    },
+    "secondary": {
+     "id": "cinder.flame_fan",
+     "name": "Flame fan",
+     "slot": "secondary",
+     "unlock_level": 3,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5,
+     "executor": "cone",
+     "cue_id": "cue.cinder.secondary",
+     "damage": 24,
+     "status": "burn"
+    },
+    "burst": {
+     "id": "cinder.fire_column",
+     "name": "Fire column",
+     "slot": "burst",
+     "unlock_level": 4,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7,
+     "executor": "burst",
+     "cue_id": "cue.cinder.burst",
+     "damage": 55
+    }
+   }
+  },
+  {
+   "id": "fourfold",
+   "name": "Fourfold",
+   "level": 2,
+   "rig_family": "multi_arm",
+   "color": "#c8342f",
+   "accent": "#f2c9a0",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "multi_arm",
+   "filters": [
+    "rescue",
+    "size"
+   ],
+   "passive_id": "fourfold.passive",
+   "passive": "Heavy stance resists knockback. Carrying a beam replaces the jab with a safe drop.",
+   "visual_cue": "Four dust wedges.",
+   "acceptance_test": "Dropping a beam near a civilian snaps it to the safe socket.",
+   "slots": {
+    "primary": {
+     "id": "fourfold.double_jab",
+     "name": "Double jab",
+     "slot": "primary",
+     "unlock_level": 2,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 2.2,
+     "executor": "melee",
+     "cue_id": "cue.fourfold.primary",
+     "damage": 12,
+     "interval_s": 0.45,
+     "heavy": true
+    },
+    "travel": {
+     "id": "fourfold.power_leap",
+     "name": "Power leap",
+     "slot": "travel",
+     "unlock_level": 2,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "power_leap",
+     "cue_id": "cue.fourfold.travel",
+     "up": 13.0,
+     "forward": 10.0
+    },
+    "utility": {
+     "id": "fourfold.lift_and_throw_debris",
+     "name": "Lift and throw debris",
+     "slot": "utility",
+     "unlock_level": 3,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "lift_throw",
+     "cue_id": "cue.fourfold.utility",
+     "target_tag": "liftable"
+    },
+    "secondary": {
+     "id": "fourfold.thunderclap",
+     "name": "Thunderclap",
+     "slot": "secondary",
+     "unlock_level": 4,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5,
+     "executor": "cone",
+     "cue_id": "cue.fourfold.secondary",
+     "damage": 24,
+     "control": "stagger"
+    },
+    "burst": {
+     "id": "fourfold.ground_rupture",
+     "name": "Ground rupture",
+     "slot": "burst",
+     "unlock_level": 5,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7,
+     "executor": "burst",
+     "cue_id": "cue.fourfold.burst",
+     "damage": 55
+    }
+   }
+  },
+  {
+   "id": "velocis",
+   "name": "Velocis",
+   "level": 3,
+   "rig_family": "humanoid",
+   "color": "#2a4fa8",
+   "accent": "#3ee0f0",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "traversal"
+   ],
+   "passive_id": "velocis.passive",
+   "passive": "Preserve steering at speed. A swept capsule tests the entire path, including thin gates.",
+   "visual_cue": "Cyan lines behind the feet.",
+   "acceptance_test": "Each gate counts once at maximum speed.",
+   "slots": {
+    "primary": {
+     "id": "velocis.drive_by_hit",
+     "name": "Drive-by hit",
+     "slot": "primary",
+     "unlock_level": 3,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 2.2,
+     "executor": "melee",
+     "cue_id": "cue.velocis.primary",
+     "damage": 12,
+     "interval_s": 0.45
+    },
+    "travel": {
+     "id": "velocis.speed_run",
+     "name": "Speed run",
+     "slot": "travel",
+     "unlock_level": 3,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "speed_run",
+     "cue_id": "cue.velocis.travel",
+     "speed": 27.0
+    },
+    "utility": {
+     "id": "velocis.run_a_timed_circuit",
+     "name": "Run a timed circuit",
+     "slot": "utility",
+     "unlock_level": 4,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "timed_circuit",
+     "cue_id": "cue.velocis.utility",
+     "target_tag": "race_start"
+    },
+    "secondary": {
+     "id": "velocis.vortex_sweep",
+     "name": "Vortex sweep",
+     "slot": "secondary",
+     "unlock_level": 5,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5,
+     "executor": "cone",
+     "cue_id": "cue.velocis.secondary",
+     "damage": 24,
+     "control": "stagger"
+    },
+    "burst": {
+     "id": "velocis.rapid_intercept",
+     "name": "Rapid intercept",
+     "slot": "burst",
+     "unlock_level": 6,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7,
+     "executor": "burst",
+     "cue_id": "cue.velocis.burst",
+     "damage": 55
+    }
+   }
+  },
+  {
+   "id": "facet",
+   "name": "Facet",
+   "level": 4,
+   "rig_family": "humanoid",
+   "color": "#2fa39a",
+   "accent": "#c9fff6",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "traversal",
+    "control"
+   ],
+   "passive_id": "facet.passive",
+   "passive": "Armour deflects the first light shot every six seconds. Two structures may coexist.",
+   "visual_cue": "Faceted teal edge.",
+   "acceptance_test": "An occupied bridge waits for a safe exit before dissolving.",
+   "slots": {
+    "primary": {
+     "id": "facet.shard_volley",
+     "name": "Shard volley",
+     "slot": "primary",
+     "unlock_level": 4,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22,
+     "executor": "projectile",
+     "cue_id": "cue.facet.primary",
+     "damage": 9,
+     "interval_s": 0.4,
+     "speed": 45
+    },
+    "travel": {
+     "id": "facet.crystal_ramp",
+     "name": "Crystal ramp",
+     "slot": "travel",
+     "unlock_level": 4,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "crystal_ramp",
+     "cue_id": "cue.facet.travel"
+    },
+    "utility": {
+     "id": "facet.raise_a_bridge",
+     "name": "Raise a bridge",
+     "slot": "utility",
+     "unlock_level": 5,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "raise_bridge",
+     "cue_id": "cue.facet.utility",
+     "target_tag": "bridge_socket"
+    },
+    "secondary": {
+     "id": "facet.crystal_blades",
+     "name": "Crystal blades",
+     "slot": "secondary",
+     "unlock_level": 6,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5,
+     "executor": "cone",
+     "cue_id": "cue.facet.secondary",
+     "damage": 24
+    },
+    "burst": {
+     "id": "facet.shard_prison",
+     "name": "Shard prison",
+     "slot": "burst",
+     "unlock_level": 7,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7,
+     "executor": "burst",
+     "cue_id": "cue.facet.burst",
+     "damage": 55,
+     "control": "root"
+    }
+   }
+  },
+  {
+   "id": "synapse",
+   "name": "Synapse",
+   "level": 5,
+   "rig_family": "tiny",
+   "color": "#8a8f99",
+   "accent": "#ffe04a",
+   "scale": 0.45,
+   "camera_profile": "tiny",
+   "collision_profile": "tiny",
+   "filters": [
+    "size",
+    "control"
+   ],
+   "passive_id": "synapse.passive",
+   "passive": "Small body exposes service routes. Store the last full-height exit before entering a duct.",
+   "visual_cue": "Yellow circuit path.",
+   "acceptance_test": "Reverting inside a vent returns the hero to a clear exit.",
+   "slots": {
+    "primary": {
+     "id": "synapse.stun_probe",
+     "name": "Stun probe",
+     "slot": "primary",
+     "unlock_level": 5,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22,
+     "executor": "projectile",
+     "cue_id": "cue.synapse.primary",
+     "damage": 9,
+     "interval_s": 0.4,
+     "speed": 35,
+     "control": "stun"
+    },
+    "travel": {
+     "id": "synapse.vent_crawl",
+     "name": "Vent crawl",
+     "slot": "travel",
+     "unlock_level": 5,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "vent_crawl",
+     "cue_id": "cue.synapse.travel",
+     "target_tag": "vent"
+    },
+    "utility": {
+     "id": "synapse.decode_a_panel",
+     "name": "Decode a panel",
+     "slot": "utility",
+     "unlock_level": 6,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "decode_panel",
+     "cue_id": "cue.synapse.utility",
+     "target_tag": "panel"
+    },
+    "secondary": {
+     "id": "synapse.circuit_overload",
+     "name": "Circuit overload",
+     "slot": "secondary",
+     "unlock_level": 7,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5,
+     "executor": "cone",
+     "cue_id": "cue.synapse.secondary",
+     "damage": 24,
+     "control": "stun"
+    },
+    "burst": {
+     "id": "synapse.system_takeover",
+     "name": "System takeover",
+     "slot": "burst",
+     "unlock_level": 8,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7,
+     "executor": "burst",
+     "cue_id": "cue.synapse.burst",
+     "damage": 55
+    }
+   }
+  },
+  {
+   "id": "howler",
+   "name": "Howler",
+   "level": 6,
+   "rig_family": "quadruped",
+   "color": "#d9822b",
+   "accent": "#ffd08a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "quadruped",
+   "filters": [
+    "traversal",
+    "rescue"
+   ],
+   "passive_id": "howler.passive",
+   "passive": "Sense hidden movers through thin cover. A loud decoy temporarily masks the true trail.",
+   "visual_cue": "Amber paw arcs.",
+   "acceptance_test": "A decoy expires and the original trail becomes visible again.",
+   "slots": {
+    "primary": {
+     "id": "howler.claw_swipe",
+     "name": "Claw swipe",
+     "slot": "primary",
+     "unlock_level": 6,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 2.2,
+     "executor": "melee",
+     "cue_id": "cue.howler.primary",
+     "damage": 12,
+     "interval_s": 0.45
+    },
+    "travel": {
+     "id": "howler.wall_scramble",
+     "name": "Wall scramble",
+     "slot": "travel",
+     "unlock_level": 6,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "wall_scramble",
+     "cue_id": "cue.howler.travel"
+    },
+    "utility": {
+     "id": "howler.follow_scent",
+     "name": "Follow scent",
+     "slot": "utility",
+     "unlock_level": 7,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.howler.utility"
+    },
+    "secondary": {
+     "id": "howler.pinning_bite",
+     "name": "Pinning bite",
+     "slot": "secondary",
+     "unlock_level": 8,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.howler.secondary"
+    },
+    "burst": {
+     "id": "howler.pack_howl",
+     "name": "Pack howl",
+     "slot": "burst",
+     "unlock_level": 9,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.howler.burst"
+    }
+   }
+  },
+  {
+   "id": "gloomwing",
+   "name": "Gloomwing",
+   "level": 7,
+   "rig_family": "winged",
+   "color": "#6b8f2a",
+   "accent": "#c6f03a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "winged",
+   "filters": [
+    "traversal",
+    "control"
+   ],
+   "passive_id": "gloomwing.passive",
+   "passive": "Adhesive slows ground units. A water jet removes the patch and restores normal speed.",
+   "visual_cue": "Lime drops with striped rims.",
+   "acceptance_test": "A sealed pipe stops emitting hazard ticks.",
+   "slots": {
+    "primary": {
+     "id": "gloomwing.slime_dart",
+     "name": "Slime dart",
+     "slot": "primary",
+     "unlock_level": 7,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gloomwing.primary"
+    },
+    "travel": {
+     "id": "gloomwing.wing_flight",
+     "name": "Wing flight",
+     "slot": "travel",
+     "unlock_level": 7,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gloomwing.travel"
+    },
+    "utility": {
+     "id": "gloomwing.seal_a_leaking_pipe",
+     "name": "Seal a leaking pipe",
+     "slot": "utility",
+     "unlock_level": 8,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gloomwing.utility"
+    },
+    "secondary": {
+     "id": "gloomwing.sticky_volley",
+     "name": "Sticky volley",
+     "slot": "secondary",
+     "unlock_level": 9,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gloomwing.secondary"
+    },
+    "burst": {
+     "id": "gloomwing.goo_downpour",
+     "name": "Goo downpour",
+     "slot": "burst",
+     "unlock_level": 10,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gloomwing.burst"
+    }
+   }
+  },
+  {
+   "id": "riptide",
+   "name": "Riptide",
+   "level": 8,
+   "rig_family": "aquatic",
+   "color": "#3a6f8f",
+   "accent": "#9fd8ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "aquatic",
+   "filters": [
+    "traversal",
+    "rescue"
+   ],
+   "passive_id": "riptide.passive",
+   "passive": "Breathe underwater. A dry-land warning reduces speed after 15 seconds until submerged.",
+   "visual_cue": "Blue wake and jaw marks.",
+   "acceptance_test": "The chain stays broken when the pier reloads.",
+   "slots": {
+    "primary": {
+     "id": "riptide.bite",
+     "name": "Bite",
+     "slot": "primary",
+     "unlock_level": 8,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.riptide.primary"
+    },
+    "travel": {
+     "id": "riptide.torpedo_swim",
+     "name": "Torpedo swim",
+     "slot": "travel",
+     "unlock_level": 8,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.riptide.travel"
+    },
+    "utility": {
+     "id": "riptide.cut_a_submerged_chain",
+     "name": "Cut a submerged chain",
+     "slot": "utility",
+     "unlock_level": 9,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.riptide.utility"
+    },
+    "secondary": {
+     "id": "riptide.tail_sweep",
+     "name": "Tail sweep",
+     "slot": "secondary",
+     "unlock_level": 10,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.riptide.secondary"
+    },
+    "burst": {
+     "id": "riptide.whirlpool",
+     "name": "Whirlpool",
+     "slot": "burst",
+     "unlock_level": 11,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.riptide.burst"
+    }
+   }
+  },
+  {
+   "id": "gridling",
+   "name": "Gridling",
+   "level": 9,
+   "rig_family": "blob",
+   "color": "#1d1f24",
+   "accent": "#38e07a",
+   "scale": 0.9,
+   "camera_profile": "normal",
+   "collision_profile": "blob",
+   "filters": [
+    "energy",
+    "control"
+   ],
+   "passive_id": "gridling.passive",
+   "passive": "Possess one tagged machine. Disable its usual AI and relinquish it on every exit path.",
+   "visual_cue": "Green tracks on dark metal.",
+   "acceptance_test": "Destroying the host restores control within one tick.",
+   "slots": {
+    "primary": {
+     "id": "gridling.optic_beam",
+     "name": "Optic beam",
+     "slot": "primary",
+     "unlock_level": 9,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gridling.primary"
+    },
+    "travel": {
+     "id": "gridling.flow_through_conduit",
+     "name": "Flow through conduit",
+     "slot": "travel",
+     "unlock_level": 9,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gridling.travel"
+    },
+    "utility": {
+     "id": "gridling.merge_with_a_device",
+     "name": "Merge with a device",
+     "slot": "utility",
+     "unlock_level": 10,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gridling.utility"
+    },
+    "secondary": {
+     "id": "gridling.cable_lash",
+     "name": "Cable lash",
+     "slot": "secondary",
+     "unlock_level": 11,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gridling.secondary"
+    },
+    "burst": {
+     "id": "gridling.overclock",
+     "name": "Overclock",
+     "slot": "burst",
+     "unlock_level": 12,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gridling.burst"
+    }
+   }
+  },
+  {
+   "id": "wraithe",
+   "name": "Wraithe",
+   "level": 10,
+   "rig_family": "humanoid",
+   "color": "#d8d4e8",
+   "accent": "#7a4cc4",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control"
+   ],
+   "passive_id": "wraithe.passive",
+   "passive": "Pass only through tagged surfaces. One host at a time. Bosses resist possession.",
+   "visual_cue": "Broken violet contour.",
+   "acceptance_test": "A blocked exit refunds the move and keeps the player outside.",
+   "slots": {
+    "primary": {
+     "id": "wraithe.spectral_claw",
+     "name": "Spectral claw",
+     "slot": "primary",
+     "unlock_level": 10,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.wraithe.primary"
+    },
+    "travel": {
+     "id": "wraithe.phase_drift",
+     "name": "Phase drift",
+     "slot": "travel",
+     "unlock_level": 10,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.wraithe.travel"
+    },
+    "utility": {
+     "id": "wraithe.possess_a_guard",
+     "name": "Possess a guard",
+     "slot": "utility",
+     "unlock_level": 11,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.wraithe.utility"
+    },
+    "secondary": {
+     "id": "wraithe.tendril_grab",
+     "name": "Tendril grab",
+     "slot": "secondary",
+     "unlock_level": 12,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.wraithe.secondary"
+    },
+    "burst": {
+     "id": "wraithe.fear_wave",
+     "name": "Fear wave",
+     "slot": "burst",
+     "unlock_level": 13,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.wraithe.burst"
+    }
+   }
+  },
+  {
+   "id": "rollshell",
+   "name": "Rollshell",
+   "level": 11,
+   "rig_family": "sphere",
+   "color": "#e0e0d0",
+   "accent": "#e8b830",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "sphere",
+   "filters": [
+    "rescue",
+    "traversal"
+   ],
+   "passive_id": "rollshell.passive",
+   "passive": "A closed shell reduces frontal damage. Limit each bounce chain to three contacts.",
+   "visual_cue": "Gold skid rings.",
+   "acceptance_test": "A rescued passenger appears on safe ground after a crash.",
+   "slots": {
+    "primary": {
+     "id": "rollshell.shell_bash",
+     "name": "Shell bash",
+     "slot": "primary",
+     "unlock_level": 11,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.rollshell.primary"
+    },
+    "travel": {
+     "id": "rollshell.armoured_roll",
+     "name": "Armoured roll",
+     "slot": "travel",
+     "unlock_level": 11,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.rollshell.travel"
+    },
+    "utility": {
+     "id": "rollshell.shelter_a_civilian",
+     "name": "Shelter a civilian",
+     "slot": "utility",
+     "unlock_level": 12,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.rollshell.utility"
+    },
+    "secondary": {
+     "id": "rollshell.ricochet",
+     "name": "Ricochet",
+     "slot": "secondary",
+     "unlock_level": 13,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.rollshell.secondary"
+    },
+    "burst": {
+     "id": "rollshell.pinball_crash",
+     "name": "Pinball crash",
+     "slot": "burst",
+     "unlock_level": 14,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.rollshell.burst"
+    }
+   }
+  },
+  {
+   "id": "bramble",
+   "name": "Bramble",
+   "level": 12,
+   "rig_family": "humanoid",
+   "color": "#3d8f3a",
+   "accent": "#9fe070",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "traversal",
+    "rescue"
+   ],
+   "passive_id": "bramble.passive",
+   "passive": "Heal slowly in garden zones. Grapple only to marked branches and structural hooks.",
+   "visual_cue": "Leaf-green loops.",
+   "acceptance_test": "The ladder remains usable after switching to the hero.",
+   "slots": {
+    "primary": {
+     "id": "bramble.vine_lash",
+     "name": "Vine lash",
+     "slot": "primary",
+     "unlock_level": 12,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bramble.primary"
+    },
+    "travel": {
+     "id": "bramble.vine_swing",
+     "name": "Vine swing",
+     "slot": "travel",
+     "unlock_level": 12,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bramble.travel"
+    },
+    "utility": {
+     "id": "bramble.grow_a_ladder",
+     "name": "Grow a ladder",
+     "slot": "utility",
+     "unlock_level": 13,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bramble.utility"
+    },
+    "secondary": {
+     "id": "bramble.seed_bomb",
+     "name": "Seed bomb",
+     "slot": "secondary",
+     "unlock_level": 14,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bramble.secondary"
+    },
+    "burst": {
+     "id": "bramble.root_cage",
+     "name": "Root cage",
+     "slot": "burst",
+     "unlock_level": 15,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bramble.burst"
+    }
+   }
+  },
+  {
+   "id": "sonowolf",
+   "name": "Sonowolf",
+   "level": 13,
+   "rig_family": "quadruped",
+   "color": "#7f8aa0",
+   "accent": "#e8f0ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "quadruped",
+   "filters": [
+    "control"
+   ],
+   "passive_id": "sonowolf.passive",
+   "passive": "Hear resonant objects. A correctly aimed howl can break brittle cover behind a target.",
+   "visual_cue": "Three expanding crescents.",
+   "acceptance_test": "A solid bulkhead stops the cone.",
+   "slots": {
+    "primary": {
+     "id": "sonowolf.claw_combo",
+     "name": "Claw combo",
+     "slot": "primary",
+     "unlock_level": 13,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.sonowolf.primary"
+    },
+    "travel": {
+     "id": "sonowolf.wall_leap",
+     "name": "Wall leap",
+     "slot": "travel",
+     "unlock_level": 13,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.sonowolf.travel"
+    },
+    "utility": {
+     "id": "sonowolf.tune_a_sound_lock",
+     "name": "Tune a sound lock",
+     "slot": "utility",
+     "unlock_level": 14,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.sonowolf.utility"
+    },
+    "secondary": {
+     "id": "sonowolf.sonic_cone",
+     "name": "Sonic cone",
+     "slot": "secondary",
+     "unlock_level": 15,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.sonowolf.secondary"
+    },
+    "burst": {
+     "id": "sonowolf.full_howl",
+     "name": "Full howl",
+     "slot": "burst",
+     "unlock_level": 16,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.sonowolf.burst"
+    }
+   }
+  },
+  {
+   "id": "linen",
+   "name": "Linen",
+   "level": 14,
+   "rig_family": "humanoid",
+   "color": "#c9b48a",
+   "accent": "#d49a2a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "rescue",
+    "control"
+   ],
+   "passive_id": "linen.passive",
+   "passive": "Slip through labelled grates. Anchors release if either end leaves the loaded area.",
+   "visual_cue": "Ochre ribbons.",
+   "acceptance_test": "Binding a column cancels the pending collapse event.",
+   "slots": {
+    "primary": {
+     "id": "linen.wrap_strike",
+     "name": "Wrap strike",
+     "slot": "primary",
+     "unlock_level": 14,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.linen.primary"
+    },
+    "travel": {
+     "id": "linen.ribbon_swing",
+     "name": "Ribbon swing",
+     "slot": "travel",
+     "unlock_level": 14,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.linen.travel"
+    },
+    "utility": {
+     "id": "linen.bind_a_cracked_column",
+     "name": "Bind a cracked column",
+     "slot": "utility",
+     "unlock_level": 15,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.linen.utility"
+    },
+    "secondary": {
+     "id": "linen.bandage_drag",
+     "name": "Bandage drag",
+     "slot": "secondary",
+     "unlock_level": 16,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.linen.secondary"
+    },
+    "burst": {
+     "id": "linen.sand_spiral",
+     "name": "Sand spiral",
+     "slot": "burst",
+     "unlock_level": 17,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.linen.burst"
+    }
+   }
+  },
+  {
+   "id": "voltgrim",
+   "name": "Voltgrim",
+   "level": 15,
+   "rig_family": "humanoid",
+   "color": "#5f7d6a",
+   "accent": "#5ab8ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "energy"
+   ],
+   "passive_id": "voltgrim.passive",
+   "passive": "Ground electric attacks into nearby conductors. Chain to at most three distinct targets.",
+   "visual_cue": "Blue fork marks.",
+   "acceptance_test": "The same relay cannot receive charge twice from one cast.",
+   "slots": {
+    "primary": {
+     "id": "voltgrim.charged_punch",
+     "name": "Charged punch",
+     "slot": "primary",
+     "unlock_level": 15,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltgrim.primary"
+    },
+    "travel": {
+     "id": "voltgrim.magnetic_climb",
+     "name": "Magnetic climb",
+     "slot": "travel",
+     "unlock_level": 15,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltgrim.travel"
+    },
+    "utility": {
+     "id": "voltgrim.restart_a_generator",
+     "name": "Restart a generator",
+     "slot": "utility",
+     "unlock_level": 16,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltgrim.utility"
+    },
+    "secondary": {
+     "id": "voltgrim.arc_chain",
+     "name": "Arc chain",
+     "slot": "secondary",
+     "unlock_level": 17,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltgrim.secondary"
+    },
+    "burst": {
+     "id": "voltgrim.storm_lattice",
+     "name": "Storm lattice",
+     "slot": "burst",
+     "unlock_level": 18,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltgrim.burst"
+    }
+   }
+  },
+  {
+   "id": "gulp",
+   "name": "Gulp",
+   "level": 16,
+   "rig_family": "tiny",
+   "color": "#4f9a3a",
+   "accent": "#c0f060",
+   "scale": 0.45,
+   "camera_profile": "tiny",
+   "collision_profile": "tiny",
+   "filters": [
+    "control",
+    "size"
+   ],
+   "passive_id": "gulp.passive",
+   "passive": "Bank up to three edible objects. Each adds a blast to the barrage. Variants share progress.",
+   "visual_cue": "Green pips above the reticle.",
+   "acceptance_test": "A mission key is always rejected.",
+   "slots": {
+    "primary": {
+     "id": "gulp.spit_pellet",
+     "name": "Spit pellet",
+     "slot": "primary",
+     "unlock_level": 16,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gulp.primary"
+    },
+    "travel": {
+     "id": "gulp.tongue_pull",
+     "name": "Tongue pull",
+     "slot": "travel",
+     "unlock_level": 16,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gulp.travel"
+    },
+    "utility": {
+     "id": "gulp.clear_loose_rubble",
+     "name": "Clear loose rubble",
+     "slot": "utility",
+     "unlock_level": 17,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gulp.utility"
+    },
+    "secondary": {
+     "id": "gulp.swallow_debris",
+     "name": "Swallow debris",
+     "slot": "secondary",
+     "unlock_level": 18,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gulp.secondary"
+    },
+    "burst": {
+     "id": "gulp.stored_barrage",
+     "name": "Stored barrage",
+     "slot": "burst",
+     "unlock_level": 19,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gulp.burst"
+    }
+   }
+  },
+  {
+   "id": "twofold",
+   "name": "Twofold",
+   "level": 17,
+   "rig_family": "humanoid",
+   "color": "#f0f0f0",
+   "accent": "#2a2a2a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control",
+    "rescue"
+   ],
+   "passive_id": "twofold.passive",
+   "passive": "Two helpers share one health pool and one hit ledger. Use hold-position commands on plates.",
+   "visual_cue": "Twin white footprints.",
+   "acceptance_test": "One explosion deals damage only once to the group.",
+   "slots": {
+    "primary": {
+     "id": "twofold.team_jab",
+     "name": "Team jab",
+     "slot": "primary",
+     "unlock_level": 17,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.twofold.primary"
+    },
+    "travel": {
+     "id": "twofold.clone_boost",
+     "name": "Clone boost",
+     "slot": "travel",
+     "unlock_level": 17,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.twofold.travel"
+    },
+    "utility": {
+     "id": "twofold.hold_two_plates",
+     "name": "Hold two plates",
+     "slot": "utility",
+     "unlock_level": 18,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.twofold.utility"
+    },
+    "secondary": {
+     "id": "twofold.split_pair",
+     "name": "Split pair",
+     "slot": "secondary",
+     "unlock_level": 19,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.twofold.secondary"
+    },
+    "burst": {
+     "id": "twofold.surround",
+     "name": "Surround",
+     "slot": "burst",
+     "unlock_level": 20,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.twofold.burst"
+    }
+   }
+  },
+  {
+   "id": "ocularis",
+   "name": "Ocularis",
+   "level": 18,
+   "rig_family": "humanoid",
+   "color": "#7aa04a",
+   "accent": "#ff6ad0",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control",
+    "energy"
+   ],
+   "passive_id": "ocularis.passive",
+   "passive": "Rear eyes warn of flanks. Cycle the secondary between frost, heat and electric at a station.",
+   "visual_cue": "Coloured iris plus element glyph.",
+   "acceptance_test": "A rear threat produces an arrow on the correct side.",
+   "slots": {
+    "primary": {
+     "id": "ocularis.eye_ray",
+     "name": "Eye ray",
+     "slot": "primary",
+     "unlock_level": 18,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.ocularis.primary"
+    },
+    "travel": {
+     "id": "ocularis.side_vault",
+     "name": "Side vault",
+     "slot": "travel",
+     "unlock_level": 18,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.ocularis.travel"
+    },
+    "utility": {
+     "id": "ocularis.scan_a_hidden_switch",
+     "name": "Scan a hidden switch",
+     "slot": "utility",
+     "unlock_level": 19,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.ocularis.utility"
+    },
+    "secondary": {
+     "id": "ocularis.frost_beam",
+     "name": "Frost beam",
+     "slot": "secondary",
+     "unlock_level": 20,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.ocularis.secondary"
+    },
+    "burst": {
+     "id": "ocularis.panoramic_blast",
+     "name": "Panoramic blast",
+     "slot": "burst",
+     "unlock_level": 21,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.ocularis.burst"
+    }
+   }
+  },
+  {
+   "id": "bogflare",
+   "name": "Bogflare",
+   "level": 19,
+   "rig_family": "humanoid",
+   "color": "#3f6b2a",
+   "accent": "#ff8a2a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "energy",
+    "rescue"
+   ],
+   "passive_id": "bogflare.passive",
+   "passive": "Regenerate after five seconds without damage. Flame activates seed patches once.",
+   "visual_cue": "Orange buds open on green vines.",
+   "acceptance_test": "Each seed triggers a single burst.",
+   "slots": {
+    "primary": {
+     "id": "bogflare.fireball",
+     "name": "Fireball",
+     "slot": "primary",
+     "unlock_level": 19,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bogflare.primary"
+    },
+    "travel": {
+     "id": "bogflare.vine_pull",
+     "name": "Vine pull",
+     "slot": "travel",
+     "unlock_level": 19,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bogflare.travel"
+    },
+    "utility": {
+     "id": "bogflare.regrow_a_root_span",
+     "name": "Regrow a root span",
+     "slot": "utility",
+     "unlock_level": 20,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bogflare.utility"
+    },
+    "secondary": {
+     "id": "bogflare.thorn_burst",
+     "name": "Thorn burst",
+     "slot": "secondary",
+     "unlock_level": 21,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bogflare.secondary"
+    },
+    "burst": {
+     "id": "bogflare.bloom_eruption",
+     "name": "Bloom eruption",
+     "slot": "burst",
+     "unlock_level": 22,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bogflare.burst"
+    }
+   }
+  },
+  {
+   "id": "reverb",
+   "name": "Reverb",
+   "level": 20,
+   "rig_family": "tiny",
+   "color": "#e8eef5",
+   "accent": "#3a8cff",
+   "scale": 0.45,
+   "camera_profile": "tiny",
+   "collision_profile": "tiny",
+   "filters": [
+    "control",
+    "energy"
+   ],
+   "passive_id": "reverb.passive",
+   "passive": "Two echoes repeat the next pulse at reduced strength. Their effects share a cast ID.",
+   "visual_cue": "White concentric rings.",
+   "acceptance_test": "One chorus powers three separate receivers.",
+   "slots": {
+    "primary": {
+     "id": "reverb.sonic_pulse",
+     "name": "Sonic pulse",
+     "slot": "primary",
+     "unlock_level": 20,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.reverb.primary"
+    },
+    "travel": {
+     "id": "reverb.sound_hop",
+     "name": "Sound hop",
+     "slot": "travel",
+     "unlock_level": 20,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.reverb.travel"
+    },
+    "utility": {
+     "id": "reverb.synchronise_receivers",
+     "name": "Synchronise receivers",
+     "slot": "utility",
+     "unlock_level": 21,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.reverb.utility"
+    },
+    "secondary": {
+     "id": "reverb.clone_chorus",
+     "name": "Clone chorus",
+     "slot": "secondary",
+     "unlock_level": 22,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.reverb.secondary"
+    },
+    "burst": {
+     "id": "reverb.echo_chamber",
+     "name": "Echo chamber",
+     "slot": "burst",
+     "unlock_level": 23,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.reverb.burst"
+    }
+   }
+  },
+  {
+   "id": "titanoth",
+   "name": "Titanoth",
+   "level": 21,
+   "rig_family": "giant",
+   "color": "#9a6a3a",
+   "accent": "#e0c090",
+   "scale": 1.6,
+   "camera_profile": "giant",
+   "collision_profile": "giant",
+   "filters": [
+    "size",
+    "rescue"
+   ],
+   "passive_id": "titanoth.passive",
+   "passive": "Grow one size tier in clear space. Recheck headroom and foot placement before scaling.",
+   "visual_cue": "Brown polygon shock front.",
+   "acceptance_test": "A low bridge blocks growth without spending charge.",
+   "slots": {
+    "primary": {
+     "id": "titanoth.heavy_fist",
+     "name": "Heavy fist",
+     "slot": "primary",
+     "unlock_level": 21,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.titanoth.primary"
+    },
+    "travel": {
+     "id": "titanoth.growing_stride",
+     "name": "Growing stride",
+     "slot": "travel",
+     "unlock_level": 21,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.titanoth.travel"
+    },
+    "utility": {
+     "id": "titanoth.push_freight",
+     "name": "Push freight",
+     "slot": "utility",
+     "unlock_level": 22,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.titanoth.utility"
+    },
+    "secondary": {
+     "id": "titanoth.tail_knock",
+     "name": "Tail knock",
+     "slot": "secondary",
+     "unlock_level": 23,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.titanoth.secondary"
+    },
+    "burst": {
+     "id": "titanoth.titan_stomp",
+     "name": "Titan stomp",
+     "slot": "burst",
+     "unlock_level": 24,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.titanoth.burst"
+    }
+   }
+  },
+  {
+   "id": "mantaris",
+   "name": "Mantaris",
+   "level": 22,
+   "rig_family": "winged",
+   "color": "#b02a2a",
+   "accent": "#ffd23a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "winged",
+   "filters": [
+    "traversal"
+   ],
+   "passive_id": "mantaris.passive",
+   "passive": "Transition between air and water. Use a shared speed ceiling with the streaming system.",
+   "visual_cue": "Red twin wake.",
+   "acceptance_test": "A dive through the waterline preserves heading.",
+   "slots": {
+    "primary": {
+     "id": "mantaris.neuroshock_ray",
+     "name": "Neuroshock ray",
+     "slot": "primary",
+     "unlock_level": 22,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.mantaris.primary"
+    },
+    "travel": {
+     "id": "mantaris.jet_flight",
+     "name": "Jet flight",
+     "slot": "travel",
+     "unlock_level": 22,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.mantaris.travel"
+    },
+    "utility": {
+     "id": "mantaris.trace_air_beacons",
+     "name": "Trace air beacons",
+     "slot": "utility",
+     "unlock_level": 23,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.mantaris.utility"
+    },
+    "secondary": {
+     "id": "mantaris.tail_beam",
+     "name": "Tail beam",
+     "slot": "secondary",
+     "unlock_level": 24,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.mantaris.secondary"
+    },
+    "burst": {
+     "id": "mantaris.dive_strike",
+     "name": "Dive strike",
+     "slot": "burst",
+     "unlock_level": 25,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.mantaris.burst"
+    }
+   }
+  },
+  {
+   "id": "frostmoth",
+   "name": "Frostmoth",
+   "level": 23,
+   "rig_family": "winged",
+   "color": "#2a4a8a",
+   "accent": "#bfe6ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "winged",
+   "filters": [
+    "traversal",
+    "control"
+   ],
+   "passive_id": "frostmoth.passive",
+   "passive": "Cross marked walls and breathe underwater. Heat shortens the life of temporary ice.",
+   "visual_cue": "Pale blue ribs.",
+   "acceptance_test": "A thawed platform gives its rider a safe landing.",
+   "slots": {
+    "primary": {
+     "id": "frostmoth.frost_stream",
+     "name": "Frost stream",
+     "slot": "primary",
+     "unlock_level": 23,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.frostmoth.primary"
+    },
+    "travel": {
+     "id": "frostmoth.phase_flight",
+     "name": "Phase flight",
+     "slot": "travel",
+     "unlock_level": 23,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.frostmoth.travel"
+    },
+    "utility": {
+     "id": "frostmoth.freeze_a_leak",
+     "name": "Freeze a leak",
+     "slot": "utility",
+     "unlock_level": 24,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.frostmoth.utility"
+    },
+    "secondary": {
+     "id": "frostmoth.ice_cone",
+     "name": "Ice cone",
+     "slot": "secondary",
+     "unlock_level": 25,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.frostmoth.secondary"
+    },
+    "burst": {
+     "id": "frostmoth.cold_front",
+     "name": "Cold front",
+     "slot": "burst",
+     "unlock_level": 26,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.frostmoth.burst"
+    }
+   }
+  },
+  {
+   "id": "spectra",
+   "name": "Spectra",
+   "level": 24,
+   "rig_family": "humanoid",
+   "color": "#6a3aa8",
+   "accent": "#ff5ad0",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "energy"
+   ],
+   "passive_id": "spectra.passive",
+   "passive": "Absorb energy, up to three charges. Physical impacts still hurt and grant no charge.",
+   "visual_cue": "Triangular rays.",
+   "acceptance_test": "A stored beam routes only to the aimed receiver.",
+   "slots": {
+    "primary": {
+     "id": "spectra.prism_shot",
+     "name": "Prism shot",
+     "slot": "primary",
+     "unlock_level": 24,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.spectra.primary"
+    },
+    "travel": {
+     "id": "spectra.prism_glide",
+     "name": "Prism glide",
+     "slot": "travel",
+     "unlock_level": 24,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.spectra.travel"
+    },
+    "utility": {
+     "id": "spectra.redirect_a_beam",
+     "name": "Redirect a beam",
+     "slot": "utility",
+     "unlock_level": 25,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.spectra.utility"
+    },
+    "secondary": {
+     "id": "spectra.refracted_fan",
+     "name": "Refracted fan",
+     "slot": "secondary",
+     "unlock_level": 26,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.spectra.secondary"
+    },
+    "burst": {
+     "id": "spectra.spectrum_release",
+     "name": "Spectrum release",
+     "slot": "burst",
+     "unlock_level": 27,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.spectra.burst"
+    }
+   }
+  },
+  {
+   "id": "cerebrix",
+   "name": "Cerebrix",
+   "level": 25,
+   "rig_family": "multi_arm",
+   "color": "#c8784a",
+   "accent": "#7ad0ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "multi_arm",
+   "filters": [
+    "energy",
+    "control"
+   ],
+   "passive_id": "cerebrix.passive",
+   "passive": "Expose device timing for six seconds. The shield intercepts projectiles from the front.",
+   "visual_cue": "Orange diagram nodes.",
+   "acceptance_test": "The highlighted relay order matches the active puzzle seed.",
+   "slots": {
+    "primary": {
+     "id": "cerebrix.spark_bolt",
+     "name": "Spark bolt",
+     "slot": "primary",
+     "unlock_level": 25,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.cerebrix.primary"
+    },
+    "travel": {
+     "id": "cerebrix.hover_step",
+     "name": "Hover step",
+     "slot": "travel",
+     "unlock_level": 25,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.cerebrix.travel"
+    },
+    "utility": {
+     "id": "cerebrix.predict_relay_order",
+     "name": "Predict relay order",
+     "slot": "utility",
+     "unlock_level": 26,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.cerebrix.utility"
+    },
+    "secondary": {
+     "id": "cerebrix.mind_shield",
+     "name": "Mind shield",
+     "slot": "secondary",
+     "unlock_level": 27,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.cerebrix.secondary"
+    },
+    "burst": {
+     "id": "cerebrix.neural_storm",
+     "name": "Neural storm",
+     "slot": "burst",
+     "unlock_level": 28,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.cerebrix.burst"
+    }
+   }
+  },
+  {
+   "id": "webscamp",
+   "name": "Webscamp",
+   "level": 26,
+   "rig_family": "multi_arm",
+   "color": "#2a3a8a",
+   "accent": "#ffffff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "multi_arm",
+   "filters": [
+    "traversal",
+    "rescue"
+   ],
+   "passive_id": "webscamp.passive",
+   "passive": "Cling to climbable walls. Store one cargo tether and release it on a second press.",
+   "visual_cue": "White mesh wedge.",
+   "acceptance_test": "Releasing mid-swing carries momentum without a second boost.",
+   "slots": {
+    "primary": {
+     "id": "webscamp.quick_fists",
+     "name": "Quick fists",
+     "slot": "primary",
+     "unlock_level": 26,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.webscamp.primary"
+    },
+    "travel": {
+     "id": "webscamp.web_swing",
+     "name": "Web swing",
+     "slot": "travel",
+     "unlock_level": 26,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.webscamp.travel"
+    },
+    "utility": {
+     "id": "webscamp.tether_a_cargo_crate",
+     "name": "Tether a cargo crate",
+     "slot": "utility",
+     "unlock_level": 27,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.webscamp.utility"
+    },
+    "secondary": {
+     "id": "webscamp.web_net",
+     "name": "Web net",
+     "slot": "secondary",
+     "unlock_level": 28,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.webscamp.secondary"
+    },
+    "burst": {
+     "id": "webscamp.web_canopy",
+     "name": "Web canopy",
+     "slot": "burst",
+     "unlock_level": 29,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.webscamp.burst"
+    }
+   }
+  },
+  {
+   "id": "slick",
+   "name": "Slick",
+   "level": 27,
+   "rig_family": "blob",
+   "color": "#5ad04a",
+   "accent": "#2a5a2a",
+   "scale": 0.9,
+   "camera_profile": "normal",
+   "collision_profile": "blob",
+   "filters": [
+    "size",
+    "control"
+   ],
+   "passive_id": "slick.passive",
+   "passive": "The gravity projector stays above the body. A jam forces a retreat to its last clear spot.",
+   "visual_cue": "Green droplet and disc shadow.",
+   "acceptance_test": "No damage ticks remain after pool expiry.",
+   "slots": {
+    "primary": {
+     "id": "slick.acid_glob",
+     "name": "Acid glob",
+     "slot": "primary",
+     "unlock_level": 27,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.slick.primary"
+    },
+    "travel": {
+     "id": "slick.slip_under_doors",
+     "name": "Slip under doors",
+     "slot": "travel",
+     "unlock_level": 27,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.slick.travel"
+    },
+    "utility": {
+     "id": "slick.dissolve_residue",
+     "name": "Dissolve residue",
+     "slot": "utility",
+     "unlock_level": 28,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.slick.utility"
+    },
+    "secondary": {
+     "id": "slick.elastic_sweep",
+     "name": "Elastic sweep",
+     "slot": "secondary",
+     "unlock_level": 29,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.slick.secondary"
+    },
+    "burst": {
+     "id": "slick.acid_pool",
+     "name": "Acid pool",
+     "slot": "burst",
+     "unlock_level": 30,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.slick.burst"
+    }
+   }
+  },
+  {
+   "id": "nanite",
+   "name": "Nanite",
+   "level": 28,
+   "rig_family": "tiny",
+   "color": "#2a6ad0",
+   "accent": "#bfe0ff",
+   "scale": 0.45,
+   "camera_profile": "tiny",
+   "collision_profile": "tiny",
+   "filters": [
+    "size",
+    "traversal"
+   ],
+   "passive_id": "nanite.passive",
+   "passive": "Use a dedicated micro route with a fixed close camera. Cap the visible drone group at six.",
+   "visual_cue": "Blue pinpoints.",
+   "acceptance_test": "Leaving a circuit restores camera distance and collision size.",
+   "slots": {
+    "primary": {
+     "id": "nanite.nano_sting",
+     "name": "Nano sting",
+     "slot": "primary",
+     "unlock_level": 28,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.nanite.primary"
+    },
+    "travel": {
+     "id": "nanite.micro_flight",
+     "name": "Micro flight",
+     "slot": "travel",
+     "unlock_level": 28,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.nanite.travel"
+    },
+    "utility": {
+     "id": "nanite.enter_a_circuit",
+     "name": "Enter a circuit",
+     "slot": "utility",
+     "unlock_level": 29,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.nanite.utility"
+    },
+    "secondary": {
+     "id": "nanite.micro_burst",
+     "name": "Micro burst",
+     "slot": "secondary",
+     "unlock_level": 30,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.nanite.secondary"
+    },
+    "burst": {
+     "id": "nanite.drone_disruption",
+     "name": "Drone disruption",
+     "slot": "burst",
+     "unlock_level": 31,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.nanite.burst"
+    }
+   }
+  },
+  {
+   "id": "magnetar",
+   "name": "Magnetar",
+   "level": 29,
+   "rig_family": "humanoid",
+   "color": "#7a2a2a",
+   "accent": "#3a6aff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control",
+    "rescue"
+   ],
+   "passive_id": "magnetar.passive",
+   "passive": "Attract only tagged metal. Suspend up to four props and restore their collision on release.",
+   "visual_cue": "Paired red and blue poles.",
+   "acceptance_test": "A wooden crate stays put.",
+   "slots": {
+    "primary": {
+     "id": "magnetar.metal_shard",
+     "name": "Metal shard",
+     "slot": "primary",
+     "unlock_level": 29,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.magnetar.primary"
+    },
+    "travel": {
+     "id": "magnetar.magnetic_lift",
+     "name": "Magnetic lift",
+     "slot": "travel",
+     "unlock_level": 29,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.magnetar.travel"
+    },
+    "utility": {
+     "id": "magnetar.align_metal_rails",
+     "name": "Align metal rails",
+     "slot": "utility",
+     "unlock_level": 30,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.magnetar.utility"
+    },
+    "secondary": {
+     "id": "magnetar.magnetic_repel",
+     "name": "Magnetic repel",
+     "slot": "secondary",
+     "unlock_level": 31,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.magnetar.secondary"
+    },
+    "burst": {
+     "id": "magnetar.scrap_cyclone",
+     "name": "Scrap cyclone",
+     "slot": "burst",
+     "unlock_level": 32,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.magnetar.burst"
+    }
+   }
+  },
+  {
+   "id": "ferox",
+   "name": "Ferox",
+   "level": 30,
+   "rig_family": "humanoid",
+   "color": "#e8862a",
+   "accent": "#ffffff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control"
+   ],
+   "passive_id": "ferox.passive",
+   "passive": "Build momentum on connected melee strikes. A missed finisher clears the bonus.",
+   "visual_cue": "Orange slash pairs.",
+   "acceptance_test": "A tackle stops before a civilian and deals no friendly damage.",
+   "slots": {
+    "primary": {
+     "id": "ferox.claw_cross",
+     "name": "Claw cross",
+     "slot": "primary",
+     "unlock_level": 30,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.ferox.primary"
+    },
+    "travel": {
+     "id": "ferox.wall_pounce",
+     "name": "Wall pounce",
+     "slot": "travel",
+     "unlock_level": 30,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.ferox.travel"
+    },
+    "utility": {
+     "id": "ferox.tear_a_barricade",
+     "name": "Tear a barricade",
+     "slot": "utility",
+     "unlock_level": 31,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.ferox.utility"
+    },
+    "secondary": {
+     "id": "ferox.flying_tackle",
+     "name": "Flying tackle",
+     "slot": "secondary",
+     "unlock_level": 32,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.ferox.secondary"
+    },
+    "burst": {
+     "id": "ferox.frenzy_chain",
+     "name": "Frenzy chain",
+     "slot": "burst",
+     "unlock_level": 33,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.ferox.burst"
+    }
+   }
+  },
+  {
+   "id": "deluge",
+   "name": "Deluge",
+   "level": 31,
+   "rig_family": "humanoid",
+   "color": "#c85a2a",
+   "accent": "#6ac8ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "rescue",
+    "energy"
+   ],
+   "passive_id": "deluge.passive",
+   "passive": "Drain moisture from tagged puddles to add one charge. Quench burning machinery.",
+   "visual_cue": "Blue rings with a white tip.",
+   "acceptance_test": "Filling a full tank cannot grant repeat rewards.",
+   "slots": {
+    "primary": {
+     "id": "deluge.water_bolt",
+     "name": "Water bolt",
+     "slot": "primary",
+     "unlock_level": 31,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.deluge.primary"
+    },
+    "travel": {
+     "id": "deluge.jet_slide",
+     "name": "Jet slide",
+     "slot": "travel",
+     "unlock_level": 31,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.deluge.travel"
+    },
+    "utility": {
+     "id": "deluge.refill_a_tank",
+     "name": "Refill a tank",
+     "slot": "utility",
+     "unlock_level": 32,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.deluge.utility"
+    },
+    "secondary": {
+     "id": "deluge.pressure_cone",
+     "name": "Pressure cone",
+     "slot": "secondary",
+     "unlock_level": 33,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.deluge.secondary"
+    },
+    "burst": {
+     "id": "deluge.surge_wave",
+     "name": "Surge wave",
+     "slot": "burst",
+     "unlock_level": 34,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.deluge.burst"
+    }
+   }
+  },
+  {
+   "id": "voltjelly",
+   "name": "Voltjelly",
+   "level": 32,
+   "rig_family": "aquatic",
+   "color": "#3a2a6a",
+   "accent": "#b48aff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "aquatic",
+   "filters": [
+    "energy",
+    "traversal"
+   ],
+   "passive_id": "voltjelly.passive",
+   "passive": "Sense live cables. A line entrance needs a loaded, powered destination before transfer.",
+   "visual_cue": "Thin violet filaments.",
+   "acceptance_test": "Losing power mid-transfer returns control at the entrance.",
+   "slots": {
+    "primary": {
+     "id": "voltjelly.arc_sting",
+     "name": "Arc sting",
+     "slot": "primary",
+     "unlock_level": 32,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltjelly.primary"
+    },
+    "travel": {
+     "id": "voltjelly.phase_swim",
+     "name": "Phase swim",
+     "slot": "travel",
+     "unlock_level": 32,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltjelly.travel"
+    },
+    "utility": {
+     "id": "voltjelly.enter_a_power_line",
+     "name": "Enter a power line",
+     "slot": "utility",
+     "unlock_level": 33,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltjelly.utility"
+    },
+    "secondary": {
+     "id": "voltjelly.electric_net",
+     "name": "Electric net",
+     "slot": "secondary",
+     "unlock_level": 34,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltjelly.secondary"
+    },
+    "burst": {
+     "id": "voltjelly.current_storm",
+     "name": "Current storm",
+     "slot": "burst",
+     "unlock_level": 35,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltjelly.burst"
+    }
+   }
+  },
+  {
+   "id": "drillback",
+   "name": "Drillback",
+   "level": 33,
+   "rig_family": "humanoid",
+   "color": "#c8a02a",
+   "accent": "#5a4a2a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "traversal",
+    "size"
+   ],
+   "passive_id": "drillback.passive",
+   "passive": "Hard armour resists debris. Digging follows authored splines to prevent terrain holes.",
+   "visual_cue": "Yellow chevrons.",
+   "acceptance_test": "Interrupting a dig leaves the route in its last valid state.",
+   "slots": {
+    "primary": {
+     "id": "drillback.drill_jab",
+     "name": "Drill jab",
+     "slot": "primary",
+     "unlock_level": 33,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.drillback.primary"
+    },
+    "travel": {
+     "id": "drillback.burrow_dash",
+     "name": "Burrow dash",
+     "slot": "travel",
+     "unlock_level": 33,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.drillback.travel"
+    },
+    "utility": {
+     "id": "drillback.dig_a_marked_tunnel",
+     "name": "Dig a marked tunnel",
+     "slot": "utility",
+     "unlock_level": 34,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.drillback.utility"
+    },
+    "secondary": {
+     "id": "drillback.seismic_punch",
+     "name": "Seismic punch",
+     "slot": "secondary",
+     "unlock_level": 35,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.drillback.secondary"
+    },
+    "burst": {
+     "id": "drillback.fault_line",
+     "name": "Fault line",
+     "slot": "burst",
+     "unlock_level": 36,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.drillback.burst"
+    }
+   }
+  },
+  {
+   "id": "gyreshell",
+   "name": "Gyreshell",
+   "level": 34,
+   "rig_family": "sphere",
+   "color": "#d8d0b8",
+   "accent": "#6a8aa0",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "sphere",
+   "filters": [
+    "traversal",
+    "control"
+   ],
+   "passive_id": "gyreshell.passive",
+   "passive": "Resist magical slows. Push smoke and light debris while leaving heavy objectives anchored.",
+   "visual_cue": "Ivory wind bands.",
+   "acceptance_test": "Spinning the turbine backwards fails without resetting other locks.",
+   "slots": {
+    "primary": {
+     "id": "gyreshell.air_slice",
+     "name": "Air slice",
+     "slot": "primary",
+     "unlock_level": 34,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gyreshell.primary"
+    },
+    "travel": {
+     "id": "gyreshell.rotor_hover",
+     "name": "Rotor hover",
+     "slot": "travel",
+     "unlock_level": 34,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gyreshell.travel"
+    },
+    "utility": {
+     "id": "gyreshell.spin_a_turbine",
+     "name": "Spin a turbine",
+     "slot": "utility",
+     "unlock_level": 35,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gyreshell.utility"
+    },
+    "secondary": {
+     "id": "gyreshell.gale_cone",
+     "name": "Gale cone",
+     "slot": "secondary",
+     "unlock_level": 36,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gyreshell.secondary"
+    },
+    "burst": {
+     "id": "gyreshell.cyclone",
+     "name": "Cyclone",
+     "slot": "burst",
+     "unlock_level": 37,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.gyreshell.burst"
+    }
+   }
+  },
+  {
+   "id": "corecase",
+   "name": "Corecase",
+   "level": 35,
+   "rig_family": "humanoid",
+   "color": "#6a6a6a",
+   "accent": "#ff3a2a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "energy",
+    "traversal"
+   ],
+   "passive_id": "corecase.passive",
+   "passive": "Switch between a protected suit and a mobile exposed state. Suppress the aura near civilians.",
+   "visual_cue": "Red vents widen.",
+   "acceptance_test": "Ending flight restores the suit and clears the aura.",
+   "slots": {
+    "primary": {
+     "id": "corecase.heat_ray",
+     "name": "Heat ray",
+     "slot": "primary",
+     "unlock_level": 35,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.corecase.primary"
+    },
+    "travel": {
+     "id": "corecase.suit_release_flight",
+     "name": "Suit release flight",
+     "slot": "travel",
+     "unlock_level": 35,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.corecase.travel"
+    },
+    "utility": {
+     "id": "corecase.heat_a_furnace",
+     "name": "Heat a furnace",
+     "slot": "utility",
+     "unlock_level": 36,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.corecase.utility"
+    },
+    "secondary": {
+     "id": "corecase.reactor_slam",
+     "name": "Reactor slam",
+     "slot": "secondary",
+     "unlock_level": 37,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.corecase.secondary"
+    },
+    "burst": {
+     "id": "corecase.reactor_pulse",
+     "name": "Reactor pulse",
+     "slot": "burst",
+     "unlock_level": 38,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.corecase.burst"
+    }
+   }
+  },
+  {
+   "id": "sprintor",
+   "name": "Sprintor",
+   "level": 36,
+   "rig_family": "humanoid",
+   "color": "#2a2a3a",
+   "accent": "#3aa0ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "traversal",
+    "rescue"
+   ],
+   "passive_id": "sprintor.passive",
+   "passive": "Carry one person without losing the ability to vault. Use a shorter dash than Velocis.",
+   "visual_cue": "Blue paw-shaped streaks.",
+   "acceptance_test": "Crossing the finish line counts one passenger.",
+   "slots": {
+    "primary": {
+     "id": "sprintor.running_punch",
+     "name": "Running punch",
+     "slot": "primary",
+     "unlock_level": 36,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.sprintor.primary"
+    },
+    "travel": {
+     "id": "sprintor.sprint_vault",
+     "name": "Sprint vault",
+     "slot": "travel",
+     "unlock_level": 36,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.sprintor.travel"
+    },
+    "utility": {
+     "id": "sprintor.carry_a_survivor",
+     "name": "Carry a survivor",
+     "slot": "utility",
+     "unlock_level": 37,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.sprintor.utility"
+    },
+    "secondary": {
+     "id": "sprintor.shoulder_check",
+     "name": "Shoulder check",
+     "slot": "secondary",
+     "unlock_level": 38,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.sprintor.secondary"
+    },
+    "burst": {
+     "id": "sprintor.intercept_chain",
+     "name": "Intercept chain",
+     "slot": "burst",
+     "unlock_level": 39,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.sprintor.burst"
+    }
+   }
+  },
+  {
+   "id": "veilskin",
+   "name": "Veilskin",
+   "level": 37,
+   "rig_family": "humanoid",
+   "color": "#5a3a8a",
+   "accent": "#c8a0ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control"
+   ],
+   "passive_id": "veilskin.passive",
+   "passive": "Camouflage lowers sight detection. Direct contact or an attack breaks concealment.",
+   "visual_cue": "Dashed contour.",
+   "acceptance_test": "A guard resumes searching at the last seen location.",
+   "slots": {
+    "primary": {
+     "id": "veilskin.tail_sting",
+     "name": "Tail sting",
+     "slot": "primary",
+     "unlock_level": 37,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.veilskin.primary"
+    },
+    "travel": {
+     "id": "veilskin.cloaked_crawl",
+     "name": "Cloaked crawl",
+     "slot": "travel",
+     "unlock_level": 37,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.veilskin.travel"
+    },
+    "utility": {
+     "id": "veilskin.bypass_a_scanner",
+     "name": "Bypass a scanner",
+     "slot": "utility",
+     "unlock_level": 38,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.veilskin.utility"
+    },
+    "secondary": {
+     "id": "veilskin.ambush_swipe",
+     "name": "Ambush swipe",
+     "slot": "secondary",
+     "unlock_level": 39,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.veilskin.secondary"
+    },
+    "burst": {
+     "id": "veilskin.decoy_ambush",
+     "name": "Decoy ambush",
+     "slot": "burst",
+     "unlock_level": 40,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.veilskin.burst"
+    }
+   }
+  },
+  {
+   "id": "staticfur",
+   "name": "Staticfur",
+   "level": 38,
+   "rig_family": "giant",
+   "color": "#e8e0d0",
+   "accent": "#ffe02a",
+   "scale": 1.6,
+   "camera_profile": "giant",
+   "collision_profile": "giant",
+   "filters": [
+    "energy"
+   ],
+   "passive_id": "staticfur.passive",
+   "passive": "Moving builds static. Discharge adds stun to the next hit, then empties the meter.",
+   "visual_cue": "Yellow zigzags.",
+   "acceptance_test": "A discharged battery shows exactly one charge increase.",
+   "slots": {
+    "primary": {
+     "id": "staticfur.static_jab",
+     "name": "Static jab",
+     "slot": "primary",
+     "unlock_level": 38,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.staticfur.primary"
+    },
+    "travel": {
+     "id": "staticfur.spark_leap",
+     "name": "Spark leap",
+     "slot": "travel",
+     "unlock_level": 38,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.staticfur.travel"
+    },
+    "utility": {
+     "id": "staticfur.charge_a_battery",
+     "name": "Charge a battery",
+     "slot": "utility",
+     "unlock_level": 39,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.staticfur.utility"
+    },
+    "secondary": {
+     "id": "staticfur.ground_current",
+     "name": "Ground current",
+     "slot": "secondary",
+     "unlock_level": 40,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.staticfur.secondary"
+    },
+    "burst": {
+     "id": "staticfur.grid_overload",
+     "name": "Grid overload",
+     "slot": "burst",
+     "unlock_level": 41,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.staticfur.burst"
+    }
+   }
+  },
+  {
+   "id": "scrapjaw",
+   "name": "Scrapjaw",
+   "level": 39,
+   "rig_family": "humanoid",
+   "color": "#3a5a2a",
+   "accent": "#8ad04a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "energy",
+    "rescue"
+   ],
+   "passive_id": "scrapjaw.passive",
+   "passive": "Convert three scrap pieces into a full beam. A dry cast fires the baseline beam only.",
+   "visual_cue": "Green horn segments.",
+   "acceptance_test": "The same scrap cannot be consumed after a reload.",
+   "slots": {
+    "primary": {
+     "id": "scrapjaw.horn_ram",
+     "name": "Horn ram",
+     "slot": "primary",
+     "unlock_level": 39,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.scrapjaw.primary"
+    },
+    "travel": {
+     "id": "scrapjaw.shell_charge",
+     "name": "Shell charge",
+     "slot": "travel",
+     "unlock_level": 39,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.scrapjaw.travel"
+    },
+    "utility": {
+     "id": "scrapjaw.consume_scrap",
+     "name": "Consume scrap",
+     "slot": "utility",
+     "unlock_level": 40,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.scrapjaw.utility"
+    },
+    "secondary": {
+     "id": "scrapjaw.mouth_crush",
+     "name": "Mouth crush",
+     "slot": "secondary",
+     "unlock_level": 41,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.scrapjaw.secondary"
+    },
+    "burst": {
+     "id": "scrapjaw.horn_laser",
+     "name": "Horn laser",
+     "slot": "burst",
+     "unlock_level": 42,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.scrapjaw.burst"
+    }
+   }
+  },
+  {
+   "id": "chronogear",
+   "name": "Chronogear",
+   "level": 40,
+   "rig_family": "humanoid",
+   "color": "#b8862a",
+   "accent": "#3ad0c8",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control"
+   ],
+   "passive_id": "chronogear.passive",
+   "passive": "Keep three seconds of marked prop states. Inventory, rewards and mission flags never rewind.",
+   "visual_cue": "Brass clock ticks.",
+   "acceptance_test": "Restoring a broken crane cannot duplicate its cargo.",
+   "slots": {
+    "primary": {
+     "id": "chronogear.time_bolt",
+     "name": "Time bolt",
+     "slot": "primary",
+     "unlock_level": 40,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.chronogear.primary"
+    },
+    "travel": {
+     "id": "chronogear.time_step",
+     "name": "Time step",
+     "slot": "travel",
+     "unlock_level": 40,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.chronogear.travel"
+    },
+    "utility": {
+     "id": "chronogear.restore_a_machine",
+     "name": "Restore a machine",
+     "slot": "utility",
+     "unlock_level": 41,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.chronogear.utility"
+    },
+    "secondary": {
+     "id": "chronogear.slow_field",
+     "name": "Slow field",
+     "slot": "secondary",
+     "unlock_level": 42,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.chronogear.secondary"
+    },
+    "burst": {
+     "id": "chronogear.local_rewind",
+     "name": "Local rewind",
+     "slot": "burst",
+     "unlock_level": 43,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.chronogear.burst"
+    }
+   }
+  },
+  {
+   "id": "tinkerbit",
+   "name": "Tinkerbit",
+   "level": 41,
+   "rig_family": "tiny",
+   "color": "#c83a2a",
+   "accent": "#ffd0a0",
+   "scale": 0.45,
+   "camera_profile": "tiny",
+   "collision_profile": "tiny",
+   "filters": [
+    "rescue",
+    "size"
+   ],
+   "passive_id": "tinkerbit.passive",
+   "passive": "Build from tagged parts using fixed recipes. The next build replaces the oldest turret.",
+   "visual_cue": "Red spanner glyph.",
+   "acceptance_test": "Cancelling before assembly returns all reserved parts.",
+   "slots": {
+    "primary": {
+     "id": "tinkerbit.tool_jab",
+     "name": "Tool jab",
+     "slot": "primary",
+     "unlock_level": 41,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.tinkerbit.primary"
+    },
+    "travel": {
+     "id": "tinkerbit.spring_jump",
+     "name": "Spring jump",
+     "slot": "travel",
+     "unlock_level": 41,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.tinkerbit.travel"
+    },
+    "utility": {
+     "id": "tinkerbit.assemble_a_device",
+     "name": "Assemble a device",
+     "slot": "utility",
+     "unlock_level": 42,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.tinkerbit.utility"
+    },
+    "secondary": {
+     "id": "tinkerbit.dismantle",
+     "name": "Dismantle",
+     "slot": "secondary",
+     "unlock_level": 43,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.tinkerbit.secondary"
+    },
+    "burst": {
+     "id": "tinkerbit.scrap_turret",
+     "name": "Scrap turret",
+     "slot": "burst",
+     "unlock_level": 44,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.tinkerbit.burst"
+    }
+   }
+  },
+  {
+   "id": "siphon",
+   "name": "Siphon",
+   "level": 42,
+   "rig_family": "humanoid",
+   "color": "#1a1a2a",
+   "accent": "#3ae08a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "energy"
+   ],
+   "passive_id": "siphon.passive",
+   "passive": "Catch up to three incoming shots. A missed catch leaves a short recovery window.",
+   "visual_cue": "Green cable pulses.",
+   "acceptance_test": "Redirected damage cannot feed another absorption loop.",
+   "slots": {
+    "primary": {
+     "id": "siphon.plug_strike",
+     "name": "Plug strike",
+     "slot": "primary",
+     "unlock_level": 42,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.siphon.primary"
+    },
+    "travel": {
+     "id": "siphon.cable_swing",
+     "name": "Cable swing",
+     "slot": "travel",
+     "unlock_level": 42,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.siphon.travel"
+    },
+    "utility": {
+     "id": "siphon.route_stored_charge",
+     "name": "Route stored charge",
+     "slot": "utility",
+     "unlock_level": 43,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.siphon.utility"
+    },
+    "secondary": {
+     "id": "siphon.absorb_bolt",
+     "name": "Absorb bolt",
+     "slot": "secondary",
+     "unlock_level": 44,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.siphon.secondary"
+    },
+    "burst": {
+     "id": "siphon.energy_return",
+     "name": "Energy return",
+     "slot": "burst",
+     "unlock_level": 45,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.siphon.burst"
+    }
+   }
+  },
+  {
+   "id": "brickle",
+   "name": "Brickle",
+   "level": 43,
+   "rig_family": "giant",
+   "color": "#d83a3a",
+   "accent": "#3a6ad8",
+   "scale": 1.6,
+   "camera_profile": "giant",
+   "collision_profile": "giant",
+   "filters": [
+    "traversal",
+    "rescue"
+   ],
+   "passive_id": "brickle.passive",
+   "passive": "Place two aligned pieces. Snap to a build grid after testing occupancy and headroom.",
+   "visual_cue": "Primary-colour studs.",
+   "acceptance_test": "A preview turns crosshatched over a blocked cell.",
+   "slots": {
+    "primary": {
+     "id": "brickle.block_fist",
+     "name": "Block fist",
+     "slot": "primary",
+     "unlock_level": 43,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.brickle.primary"
+    },
+    "travel": {
+     "id": "brickle.block_bridge",
+     "name": "Block bridge",
+     "slot": "travel",
+     "unlock_level": 43,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.brickle.travel"
+    },
+    "utility": {
+     "id": "brickle.build_stairs",
+     "name": "Build stairs",
+     "slot": "utility",
+     "unlock_level": 44,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.brickle.utility"
+    },
+    "secondary": {
+     "id": "brickle.wall_burst",
+     "name": "Wall burst",
+     "slot": "secondary",
+     "unlock_level": 45,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.brickle.secondary"
+    },
+    "burst": {
+     "id": "brickle.fortress",
+     "name": "Fortress",
+     "slot": "burst",
+     "unlock_level": 46,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.brickle.burst"
+    }
+   }
+  },
+  {
+   "id": "orbitus",
+   "name": "Orbitus",
+   "level": 44,
+   "rig_family": "giant",
+   "color": "#5a3a2a",
+   "accent": "#ffb83a",
+   "scale": 1.6,
+   "camera_profile": "giant",
+   "collision_profile": "giant",
+   "filters": [
+    "control",
+    "size"
+   ],
+   "passive_id": "orbitus.passive",
+   "passive": "Orbit four light targets at most. Heavy bosses receive stagger instead of displacement.",
+   "visual_cue": "Amber ellipses.",
+   "acceptance_test": "Gravity returns to normal when the caster leaves.",
+   "slots": {
+    "primary": {
+     "id": "orbitus.orbit_shot",
+     "name": "Orbit shot",
+     "slot": "primary",
+     "unlock_level": 44,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.orbitus.primary"
+    },
+    "travel": {
+     "id": "orbitus.gravity_glide",
+     "name": "Gravity glide",
+     "slot": "travel",
+     "unlock_level": 44,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.orbitus.travel"
+    },
+    "utility": {
+     "id": "orbitus.lift_a_platform",
+     "name": "Lift a platform",
+     "slot": "utility",
+     "unlock_level": 45,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.orbitus.utility"
+    },
+    "secondary": {
+     "id": "orbitus.gravity_well",
+     "name": "Gravity well",
+     "slot": "secondary",
+     "unlock_level": 46,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.orbitus.secondary"
+    },
+    "burst": {
+     "id": "orbitus.orbital_crush",
+     "name": "Orbital crush",
+     "slot": "burst",
+     "unlock_level": 47,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.orbitus.burst"
+    }
+   }
+  },
+  {
+   "id": "kneejack",
+   "name": "Kneejack",
+   "level": 45,
+   "rig_family": "humanoid",
+   "color": "#4a8a3a",
+   "accent": "#c0ff8a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "traversal"
+   ],
+   "passive_id": "kneejack.passive",
+   "passive": "Higher landings widen the impact up to a hard cap. Ignore ordinary fall damage.",
+   "visual_cue": "Green take-off triangle.",
+   "acceptance_test": "A roof collision cancels upward motion immediately.",
+   "slots": {
+    "primary": {
+     "id": "kneejack.knee_strike",
+     "name": "Knee strike",
+     "slot": "primary",
+     "unlock_level": 45,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.kneejack.primary"
+    },
+    "travel": {
+     "id": "kneejack.charged_jump",
+     "name": "Charged jump",
+     "slot": "travel",
+     "unlock_level": 45,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.kneejack.travel"
+    },
+    "utility": {
+     "id": "kneejack.spring_a_floor_lock",
+     "name": "Spring a floor lock",
+     "slot": "utility",
+     "unlock_level": 46,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.kneejack.utility"
+    },
+    "secondary": {
+     "id": "kneejack.landing_kick",
+     "name": "Landing kick",
+     "slot": "secondary",
+     "unlock_level": 47,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.kneejack.secondary"
+    },
+    "burst": {
+     "id": "kneejack.meteor_knee",
+     "name": "Meteor knee",
+     "slot": "burst",
+     "unlock_level": 48,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.kneejack.burst"
+    }
+   }
+  },
+  {
+   "id": "glacerra",
+   "name": "Glacerra",
+   "level": 46,
+   "rig_family": "quadruped",
+   "color": "#2a6ab8",
+   "accent": "#d0f0ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "quadruped",
+   "filters": [
+    "traversal",
+    "control"
+   ],
+   "passive_id": "glacerra.passive",
+   "passive": "Travel faster on ice. Place ice only on a marked water span and reserve a dry exit.",
+   "visual_cue": "Blue sawtooth edge.",
+   "acceptance_test": "The lane melts from the far end once empty.",
+   "slots": {
+    "primary": {
+     "id": "glacerra.ice_pellet",
+     "name": "Ice pellet",
+     "slot": "primary",
+     "unlock_level": 46,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.glacerra.primary"
+    },
+    "travel": {
+     "id": "glacerra.ice_slide",
+     "name": "Ice slide",
+     "slot": "travel",
+     "unlock_level": 46,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.glacerra.travel"
+    },
+    "utility": {
+     "id": "glacerra.make_an_ice_lane",
+     "name": "Make an ice lane",
+     "slot": "utility",
+     "unlock_level": 47,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.glacerra.utility"
+    },
+    "secondary": {
+     "id": "glacerra.freeze_breath",
+     "name": "Freeze breath",
+     "slot": "secondary",
+     "unlock_level": 48,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.glacerra.secondary"
+    },
+    "burst": {
+     "id": "glacerra.glacier_wall",
+     "name": "Glacier wall",
+     "slot": "burst",
+     "unlock_level": 49,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.glacerra.burst"
+    }
+   }
+  },
+  {
+   "id": "rollbug",
+   "name": "Rollbug",
+   "level": 47,
+   "rig_family": "sphere",
+   "color": "#c8d02a",
+   "accent": "#ff8a3a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "sphere",
+   "filters": [
+    "rescue",
+    "size"
+   ],
+   "passive_id": "rollbug.passive",
+   "passive": "A ball grows through three sizes as it collects debris. Use one rolling collider.",
+   "visual_cue": "Lime circle with three ticks.",
+   "acceptance_test": "A narrow arch blocks the largest sphere.",
+   "slots": {
+    "primary": {
+     "id": "rollbug.plasma_spit",
+     "name": "Plasma spit",
+     "slot": "primary",
+     "unlock_level": 47,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.rollbug.primary"
+    },
+    "travel": {
+     "id": "rollbug.ball_ride",
+     "name": "Ball ride",
+     "slot": "travel",
+     "unlock_level": 47,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.rollbug.travel"
+    },
+    "utility": {
+     "id": "rollbug.collect_debris",
+     "name": "Collect debris",
+     "slot": "utility",
+     "unlock_level": 48,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.rollbug.utility"
+    },
+    "secondary": {
+     "id": "rollbug.roll_a_sphere",
+     "name": "Roll a sphere",
+     "slot": "secondary",
+     "unlock_level": 49,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.rollbug.secondary"
+    },
+    "burst": {
+     "id": "rollbug.plasma_detonation",
+     "name": "Plasma detonation",
+     "slot": "burst",
+     "unlock_level": 50,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.rollbug.burst"
+    }
+   }
+  },
+  {
+   "id": "finstep",
+   "name": "Finstep",
+   "level": 48,
+   "rig_family": "aquatic",
+   "color": "#6a8a9a",
+   "accent": "#ffffff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "aquatic",
+   "filters": [
+    "traversal",
+    "rescue"
+   ],
+   "passive_id": "finstep.passive",
+   "passive": "Resist grabs and swim freely. Tight drains offer short routes with no enemy spawns.",
+   "visual_cue": "Scalloped wake.",
+   "acceptance_test": "A grab breaks once and grants one second of immunity.",
+   "slots": {
+    "primary": {
+     "id": "finstep.tail_tap",
+     "name": "Tail tap",
+     "slot": "primary",
+     "unlock_level": 48,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.finstep.primary"
+    },
+    "travel": {
+     "id": "finstep.belly_slide",
+     "name": "Belly slide",
+     "slot": "travel",
+     "unlock_level": 48,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.finstep.travel"
+    },
+    "utility": {
+     "id": "finstep.cross_a_drain",
+     "name": "Cross a drain",
+     "slot": "utility",
+     "unlock_level": 49,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.finstep.utility"
+    },
+    "secondary": {
+     "id": "finstep.slippery_escape",
+     "name": "Slippery escape",
+     "slot": "secondary",
+     "unlock_level": 50,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.finstep.secondary"
+    },
+    "burst": {
+     "id": "finstep.slipstream",
+     "name": "Slipstream",
+     "slot": "burst",
+     "unlock_level": 51,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.finstep.burst"
+    }
+   }
+  },
+  {
+   "id": "dreamdust",
+   "name": "Dreamdust",
+   "level": 49,
+   "rig_family": "tiny",
+   "color": "#c8a0e8",
+   "accent": "#ffffff",
+   "scale": 0.45,
+   "camera_profile": "tiny",
+   "collision_profile": "tiny",
+   "filters": [
+    "control"
+   ],
+   "passive_id": "dreamdust.passive",
+   "passive": "Sleeping guards wake on damage. Mechanical enemies expose a manual bypass instead.",
+   "visual_cue": "Lavender crescent.",
+   "acceptance_test": "Reading one clue twice never duplicates the quest item.",
+   "slots": {
+    "primary": {
+     "id": "dreamdust.dust_puff",
+     "name": "Dust puff",
+     "slot": "primary",
+     "unlock_level": 49,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.dreamdust.primary"
+    },
+    "travel": {
+     "id": "dreamdust.fairy_flight",
+     "name": "Fairy flight",
+     "slot": "travel",
+     "unlock_level": 49,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.dreamdust.travel"
+    },
+    "utility": {
+     "id": "dreamdust.read_a_dream_clue",
+     "name": "Read a dream clue",
+     "slot": "utility",
+     "unlock_level": 50,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.dreamdust.utility"
+    },
+    "secondary": {
+     "id": "dreamdust.sleep_cloud",
+     "name": "Sleep cloud",
+     "slot": "secondary",
+     "unlock_level": 51,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.dreamdust.secondary"
+    },
+    "burst": {
+     "id": "dreamdust.mass_slumber",
+     "name": "Mass slumber",
+     "slot": "burst",
+     "unlock_level": 52,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.dreamdust.burst"
+    }
+   }
+  },
+  {
+   "id": "whiskerton",
+   "name": "Whiskerton",
+   "level": 50,
+   "rig_family": "humanoid",
+   "color": "#8a6a4a",
+   "accent": "#2a2a2a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "rescue",
+    "traversal"
+   ],
+   "passive_id": "whiskerton.passive",
+   "passive": "Use whiskers as flexible hands. Maintain one tether and check overhead clearance.",
+   "visual_cue": "Two curling ribbons.",
+   "acceptance_test": "Snapping the cable into place permanently starts the lift.",
+   "slots": {
+    "primary": {
+     "id": "whiskerton.whisker_jab",
+     "name": "Whisker jab",
+     "slot": "primary",
+     "unlock_level": 50,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.whiskerton.primary"
+    },
+    "travel": {
+     "id": "whiskerton.rotor_glide",
+     "name": "Rotor glide",
+     "slot": "travel",
+     "unlock_level": 50,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.whiskerton.travel"
+    },
+    "utility": {
+     "id": "whiskerton.lift_a_cable",
+     "name": "Lift a cable",
+     "slot": "utility",
+     "unlock_level": 51,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.whiskerton.utility"
+    },
+    "secondary": {
+     "id": "whiskerton.handlebar_grab",
+     "name": "Handlebar grab",
+     "slot": "secondary",
+     "unlock_level": 52,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.whiskerton.secondary"
+    },
+    "burst": {
+     "id": "whiskerton.whisker_drill",
+     "name": "Whisker drill",
+     "slot": "burst",
+     "unlock_level": 53,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.whiskerton.burst"
+    }
+   }
+  },
+  {
+   "id": "bulkbag",
+   "name": "Bulkbag",
+   "level": 51,
+   "rig_family": "sphere",
+   "color": "#e8d8a0",
+   "accent": "#d0a02a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "sphere",
+   "filters": [
+    "rescue"
+   ],
+   "passive_id": "bulkbag.passive",
+   "passive": "Survive crushing hazards while braced. Redirect allied damage to stagger, with a strict cap.",
+   "visual_cue": "Gold impact outline.",
+   "acceptance_test": "A crushing door reopens before the brace expires.",
+   "slots": {
+    "primary": {
+     "id": "bulkbag.body_bump",
+     "name": "Body bump",
+     "slot": "primary",
+     "unlock_level": 51,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bulkbag.primary"
+    },
+    "travel": {
+     "id": "bulkbag.tumble",
+     "name": "Tumble",
+     "slot": "travel",
+     "unlock_level": 51,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bulkbag.travel"
+    },
+    "utility": {
+     "id": "bulkbag.hold_a_crusher",
+     "name": "Hold a crusher",
+     "slot": "utility",
+     "unlock_level": 52,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bulkbag.utility"
+    },
+    "secondary": {
+     "id": "bulkbag.brace",
+     "name": "Brace",
+     "slot": "secondary",
+     "unlock_level": 53,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bulkbag.secondary"
+    },
+    "burst": {
+     "id": "bulkbag.damage_diversion",
+     "name": "Damage diversion",
+     "slot": "burst",
+     "unlock_level": 54,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.bulkbag.burst"
+    }
+   }
+  },
+  {
+   "id": "talonkick",
+   "name": "Talonkick",
+   "level": 52,
+   "rig_family": "winged",
+   "color": "#a85a2a",
+   "accent": "#ffffff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "winged",
+   "filters": [
+    "control"
+   ],
+   "passive_id": "talonkick.passive",
+   "passive": "Time a parry within 0.2 seconds of contact. Misses recover slowly and cannot cancel.",
+   "visual_cue": "White kick arcs.",
+   "acceptance_test": "A projectile outside the parry window still lands.",
+   "slots": {
+    "primary": {
+     "id": "talonkick.roundhouse",
+     "name": "Roundhouse",
+     "slot": "primary",
+     "unlock_level": 52,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.talonkick.primary"
+    },
+    "travel": {
+     "id": "talonkick.wall_rebound",
+     "name": "Wall rebound",
+     "slot": "travel",
+     "unlock_level": 52,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.talonkick.travel"
+    },
+    "utility": {
+     "id": "talonkick.break_a_latch",
+     "name": "Break a latch",
+     "slot": "utility",
+     "unlock_level": 53,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.talonkick.utility"
+    },
+    "secondary": {
+     "id": "talonkick.counter_kick",
+     "name": "Counter kick",
+     "slot": "secondary",
+     "unlock_level": 54,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.talonkick.secondary"
+    },
+    "burst": {
+     "id": "talonkick.talon_flurry",
+     "name": "Talon flurry",
+     "slot": "burst",
+     "unlock_level": 55,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.talonkick.burst"
+    }
+   }
+  },
+  {
+   "id": "grimvisor",
+   "name": "Grimvisor",
+   "level": 53,
+   "rig_family": "humanoid",
+   "color": "#5a5a6a",
+   "accent": "#a03ad8",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control"
+   ],
+   "passive_id": "grimvisor.passive",
+   "passive": "A fear cone requires line of sight. Machines ignore fear and bosses lose stagger resistance.",
+   "visual_cue": "Jagged purple fan.",
+   "acceptance_test": "A sentry behind a wall keeps patrol duty.",
+   "slots": {
+    "primary": {
+     "id": "grimvisor.shoulder_shove",
+     "name": "Shoulder shove",
+     "slot": "primary",
+     "unlock_level": 53,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.grimvisor.primary"
+    },
+    "travel": {
+     "id": "grimvisor.short_rush",
+     "name": "Short rush",
+     "slot": "travel",
+     "unlock_level": 53,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.grimvisor.travel"
+    },
+    "utility": {
+     "id": "grimvisor.scare_a_sentry",
+     "name": "Scare a sentry",
+     "slot": "utility",
+     "unlock_level": 54,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.grimvisor.utility"
+    },
+    "secondary": {
+     "id": "grimvisor.mask_reveal",
+     "name": "Mask reveal",
+     "slot": "secondary",
+     "unlock_level": 55,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.grimvisor.secondary"
+    },
+    "burst": {
+     "id": "grimvisor.terror_field",
+     "name": "Terror field",
+     "slot": "burst",
+     "unlock_level": 56,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.grimvisor.burst"
+    }
+   }
+  },
+  {
+   "id": "starwing",
+   "name": "Starwing",
+   "level": 54,
+   "rig_family": "winged",
+   "color": "#3a8a5a",
+   "accent": "#ff9a2a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "winged",
+   "filters": [
+    "traversal",
+    "rescue"
+   ],
+   "passive_id": "starwing.passive",
+   "passive": "Keep one tow line. A sharp turn automatically drops the glider at its last safe pad.",
+   "visual_cue": "Orange double trails.",
+   "acceptance_test": "A dive cannot pass through a suspended bridge.",
+   "slots": {
+    "primary": {
+     "id": "starwing.energy_whip",
+     "name": "Energy whip",
+     "slot": "primary",
+     "unlock_level": 54,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.starwing.primary"
+    },
+    "travel": {
+     "id": "starwing.jetpack_flight",
+     "name": "Jetpack flight",
+     "slot": "travel",
+     "unlock_level": 54,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.starwing.travel"
+    },
+    "utility": {
+     "id": "starwing.tow_a_glider",
+     "name": "Tow a glider",
+     "slot": "utility",
+     "unlock_level": 55,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.starwing.utility"
+    },
+    "secondary": {
+     "id": "starwing.star_beam",
+     "name": "Star beam",
+     "slot": "secondary",
+     "unlock_level": 56,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.starwing.secondary"
+    },
+    "burst": {
+     "id": "starwing.star_dive",
+     "name": "Star dive",
+     "slot": "burst",
+     "unlock_level": 57,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.starwing.burst"
+    }
+   }
+  },
+  {
+   "id": "croakbrawl",
+   "name": "Croakbrawl",
+   "level": 55,
+   "rig_family": "humanoid",
+   "color": "#5a8a3a",
+   "accent": "#e03ab8",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "traversal",
+    "control"
+   ],
+   "passive_id": "croakbrawl.passive",
+   "passive": "Reach across short gaps. A target too heavy to move pulls the player to its anchor.",
+   "visual_cue": "Magenta loop.",
+   "acceptance_test": "A lever toggles once even when the input is held.",
+   "slots": {
+    "primary": {
+     "id": "croakbrawl.boxing_jab",
+     "name": "Boxing jab",
+     "slot": "primary",
+     "unlock_level": 55,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.croakbrawl.primary"
+    },
+    "travel": {
+     "id": "croakbrawl.long_leap",
+     "name": "Long leap",
+     "slot": "travel",
+     "unlock_level": 55,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.croakbrawl.travel"
+    },
+    "utility": {
+     "id": "croakbrawl.pull_a_lever",
+     "name": "Pull a lever",
+     "slot": "utility",
+     "unlock_level": 56,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.croakbrawl.utility"
+    },
+    "secondary": {
+     "id": "croakbrawl.tongue_snare",
+     "name": "Tongue snare",
+     "slot": "secondary",
+     "unlock_level": 57,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.croakbrawl.secondary"
+    },
+    "burst": {
+     "id": "croakbrawl.rebel_rush",
+     "name": "Rebel rush",
+     "slot": "burst",
+     "unlock_level": 58,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.croakbrawl.burst"
+    }
+   }
+  },
+  {
+   "id": "zapling",
+   "name": "Zapling",
+   "level": 56,
+   "rig_family": "tiny",
+   "color": "#2a6a2a",
+   "accent": "#7aff3a",
+   "scale": 0.45,
+   "camera_profile": "tiny",
+   "collision_profile": "tiny",
+   "filters": [
+    "energy",
+    "size"
+   ],
+   "passive_id": "zapling.passive",
+   "passive": "One short-lived duplicate diverts a second circuit. Insulated sockets reject both actors.",
+   "visual_cue": "Green lightning knot.",
+   "acceptance_test": "Exiting a cable deletes the duplicate before saving.",
+   "slots": {
+    "primary": {
+     "id": "zapling.spark_spit",
+     "name": "Spark spit",
+     "slot": "primary",
+     "unlock_level": 56,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.zapling.primary"
+    },
+    "travel": {
+     "id": "zapling.electric_flight",
+     "name": "Electric flight",
+     "slot": "travel",
+     "unlock_level": 56,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.zapling.travel"
+    },
+    "utility": {
+     "id": "zapling.ride_a_cable",
+     "name": "Ride a cable",
+     "slot": "utility",
+     "unlock_level": 57,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.zapling.utility"
+    },
+    "secondary": {
+     "id": "zapling.split_shock",
+     "name": "Split shock",
+     "slot": "secondary",
+     "unlock_level": 58,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.zapling.secondary"
+    },
+    "burst": {
+     "id": "zapling.blackout",
+     "name": "Blackout",
+     "slot": "burst",
+     "unlock_level": 59,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.zapling.burst"
+    }
+   }
+  },
+  {
+   "id": "fission",
+   "name": "Fission",
+   "level": 57,
+   "rig_family": "humanoid",
+   "color": "#2a3a2a",
+   "accent": "#5aff5a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "energy"
+   ],
+   "passive_id": "fission.passive",
+   "passive": "Charge for one second to increase radius. Restrict large bursts to the marked combat zone.",
+   "visual_cue": "Green disc with a solid rim.",
+   "acceptance_test": "A wall blocks the burst and shields bystanders.",
+   "slots": {
+    "primary": {
+     "id": "fission.power_fist",
+     "name": "Power fist",
+     "slot": "primary",
+     "unlock_level": 57,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.fission.primary"
+    },
+    "travel": {
+     "id": "fission.powered_flight",
+     "name": "Powered flight",
+     "slot": "travel",
+     "unlock_level": 57,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.fission.travel"
+    },
+    "utility": {
+     "id": "fission.power_a_core",
+     "name": "Power a core",
+     "slot": "utility",
+     "unlock_level": 58,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.fission.utility"
+    },
+    "secondary": {
+     "id": "fission.energy_sphere",
+     "name": "Energy sphere",
+     "slot": "secondary",
+     "unlock_level": 59,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.fission.secondary"
+    },
+    "burst": {
+     "id": "fission.fusion_flare",
+     "name": "Fusion flare",
+     "slot": "burst",
+     "unlock_level": 60,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.fission.burst"
+    }
+   }
+  },
+  {
+   "id": "miasma",
+   "name": "Miasma",
+   "level": 58,
+   "rig_family": "humanoid",
+   "color": "#6a5a8a",
+   "accent": "#c08aff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control"
+   ],
+   "passive_id": "miasma.passive",
+   "passive": "Select fictional mist types by target tag. One active cloud; ventilation shortens its life.",
+   "visual_cue": "Purple hexagon haze.",
+   "acceptance_test": "A fan clears fog and its status on the next tick.",
+   "slots": {
+    "primary": {
+     "id": "miasma.vapour_jab",
+     "name": "Vapour jab",
+     "slot": "primary",
+     "unlock_level": 58,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.miasma.primary"
+    },
+    "travel": {
+     "id": "miasma.gas_boost",
+     "name": "Gas boost",
+     "slot": "travel",
+     "unlock_level": 58,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.miasma.travel"
+    },
+    "utility": {
+     "id": "miasma.clear_a_hazard",
+     "name": "Clear a hazard",
+     "slot": "utility",
+     "unlock_level": 59,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.miasma.utility"
+    },
+    "secondary": {
+     "id": "miasma.daze_mist",
+     "name": "Daze mist",
+     "slot": "secondary",
+     "unlock_level": 60,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.miasma.secondary"
+    },
+    "burst": {
+     "id": "miasma.containment_fog",
+     "name": "Containment fog",
+     "slot": "burst",
+     "unlock_level": 61,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.miasma.burst"
+    }
+   }
+  },
+  {
+   "id": "duskfang",
+   "name": "Duskfang",
+   "level": 59,
+   "rig_family": "winged",
+   "color": "#2a2a3a",
+   "accent": "#d02a4a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "winged",
+   "filters": [
+    "control",
+    "traversal"
+   ],
+   "passive_id": "duskfang.passive",
+   "passive": "One marked guard follows simple commands. Bright zones shorten control and flight time.",
+   "visual_cue": "Dark wing blades.",
+   "acceptance_test": "The guard recovers its patrol when the mark expires.",
+   "slots": {
+    "primary": {
+     "id": "duskfang.drain_bite",
+     "name": "Drain bite",
+     "slot": "primary",
+     "unlock_level": 59,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.duskfang.primary"
+    },
+    "travel": {
+     "id": "duskfang.bat_flight",
+     "name": "Bat flight",
+     "slot": "travel",
+     "unlock_level": 59,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.duskfang.travel"
+    },
+    "utility": {
+     "id": "duskfang.read_a_guard_route",
+     "name": "Read a guard route",
+     "slot": "utility",
+     "unlock_level": 60,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.duskfang.utility"
+    },
+    "secondary": {
+     "id": "duskfang.control_mark",
+     "name": "Control mark",
+     "slot": "secondary",
+     "unlock_level": 61,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.duskfang.secondary"
+    },
+    "burst": {
+     "id": "duskfang.night_swarm",
+     "name": "Night swarm",
+     "slot": "burst",
+     "unlock_level": 62,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.duskfang.burst"
+    }
+   }
+  },
+  {
+   "id": "splashback",
+   "name": "Splashback",
+   "level": 60,
+   "rig_family": "blob",
+   "color": "#6ad0a0",
+   "accent": "#ffffff",
+   "scale": 0.9,
+   "camera_profile": "normal",
+   "collision_profile": "blob",
+   "filters": [
+    "rescue",
+    "control"
+   ],
+   "passive_id": "splashback.passive",
+   "passive": "Use recoil for short movement. Residue makes enemies slip once per cast.",
+   "visual_cue": "Mint splashes.",
+   "acceptance_test": "The washed grate shows a persistent open state.",
+   "slots": {
+    "primary": {
+     "id": "splashback.slime_shot",
+     "name": "Slime shot",
+     "slot": "primary",
+     "unlock_level": 60,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.splashback.primary"
+    },
+    "travel": {
+     "id": "splashback.recoil_slide",
+     "name": "Recoil slide",
+     "slot": "travel",
+     "unlock_level": 60,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.splashback.travel"
+    },
+    "utility": {
+     "id": "splashback.wash_a_blocked_grate",
+     "name": "Wash a blocked grate",
+     "slot": "utility",
+     "unlock_level": 61,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.splashback.utility"
+    },
+    "secondary": {
+     "id": "splashback.pressure_stream",
+     "name": "Pressure stream",
+     "slot": "secondary",
+     "unlock_level": 62,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.splashback.secondary"
+    },
+    "burst": {
+     "id": "splashback.sludge_wave",
+     "name": "Sludge wave",
+     "slot": "burst",
+     "unlock_level": 63,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.splashback.burst"
+    }
+   }
+  },
+  {
+   "id": "torrent",
+   "name": "Torrent",
+   "level": 61,
+   "rig_family": "humanoid",
+   "color": "#2a8ab8",
+   "accent": "#6af0ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "rescue",
+    "traversal"
+   ],
+   "passive_id": "torrent.passive",
+   "passive": "Maintain pressure through alternating hits. A sustained stream briefly redirects a turbine.",
+   "visual_cue": "Twin cyan ribbons.",
+   "acceptance_test": "A cut pipe stops at its authored joint.",
+   "slots": {
+    "primary": {
+     "id": "torrent.water_blade",
+     "name": "Water blade",
+     "slot": "primary",
+     "unlock_level": 61,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.torrent.primary"
+    },
+    "travel": {
+     "id": "torrent.jet_surf",
+     "name": "Jet surf",
+     "slot": "travel",
+     "unlock_level": 61,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.torrent.travel"
+    },
+    "utility": {
+     "id": "torrent.cut_a_marked_pipe",
+     "name": "Cut a marked pipe",
+     "slot": "utility",
+     "unlock_level": 62,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.torrent.utility"
+    },
+    "secondary": {
+     "id": "torrent.twin_jets",
+     "name": "Twin jets",
+     "slot": "secondary",
+     "unlock_level": 63,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.torrent.secondary"
+    },
+    "burst": {
+     "id": "torrent.water_vortex",
+     "name": "Water vortex",
+     "slot": "burst",
+     "unlock_level": 64,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.torrent.burst"
+    }
+   }
+  },
+  {
+   "id": "colossix",
+   "name": "Colossix",
+   "level": 62,
+   "rig_family": "giant",
+   "color": "#8a3a3a",
+   "accent": "#ff3a3a",
+   "scale": 1.6,
+   "camera_profile": "giant",
+   "collision_profile": "giant",
+   "filters": [
+    "size",
+    "rescue"
+   ],
+   "passive_id": "colossix.passive",
+   "passive": "Raise heavy loads with both arms. Damage interrupts the lift unless a support locks in place.",
+   "visual_cue": "Red sight lines.",
+   "acceptance_test": "A cancelled lift cannot close a door onto a character.",
+   "slots": {
+    "primary": {
+     "id": "colossix.eye_beam",
+     "name": "Eye beam",
+     "slot": "primary",
+     "unlock_level": 62,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.colossix.primary"
+    },
+    "travel": {
+     "id": "colossix.grapple_vault",
+     "name": "Grapple vault",
+     "slot": "travel",
+     "unlock_level": 62,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.colossix.travel"
+    },
+    "utility": {
+     "id": "colossix.lift_a_blast_door",
+     "name": "Lift a blast door",
+     "slot": "utility",
+     "unlock_level": 63,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.colossix.utility"
+    },
+    "secondary": {
+     "id": "colossix.tentacle_slam",
+     "name": "Tentacle slam",
+     "slot": "secondary",
+     "unlock_level": 64,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.colossix.secondary"
+    },
+    "burst": {
+     "id": "colossix.seismic_grip",
+     "name": "Seismic grip",
+     "slot": "burst",
+     "unlock_level": 65,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.colossix.burst"
+    }
+   }
+  },
+  {
+   "id": "voltfacet",
+   "name": "Voltfacet",
+   "level": 63,
+   "rig_family": "humanoid",
+   "color": "#2a5ab8",
+   "accent": "#9ad0ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "energy",
+    "traversal"
+   ],
+   "passive_id": "voltfacet.passive",
+   "passive": "Reshape one construct at a time. It must be disconnected safely before replacement.",
+   "visual_cue": "Electric-blue facets.",
+   "acceptance_test": "A replacement restores the old circuit to its inactive state.",
+   "slots": {
+    "primary": {
+     "id": "voltfacet.energy_axe",
+     "name": "Energy axe",
+     "slot": "primary",
+     "unlock_level": 63,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltfacet.primary"
+    },
+    "travel": {
+     "id": "voltfacet.energy_ramp",
+     "name": "Energy ramp",
+     "slot": "travel",
+     "unlock_level": 63,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltfacet.travel"
+    },
+    "utility": {
+     "id": "voltfacet.make_a_conductor",
+     "name": "Make a conductor",
+     "slot": "utility",
+     "unlock_level": 64,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltfacet.utility"
+    },
+    "secondary": {
+     "id": "voltfacet.electric_construct",
+     "name": "Electric construct",
+     "slot": "secondary",
+     "unlock_level": 65,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltfacet.secondary"
+    },
+    "burst": {
+     "id": "voltfacet.storm_hammer",
+     "name": "Storm hammer",
+     "slot": "burst",
+     "unlock_level": 66,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.voltfacet.burst"
+    }
+   }
+  },
+  {
+   "id": "splitweight",
+   "name": "Splitweight",
+   "level": 64,
+   "rig_family": "humanoid",
+   "color": "#3a6a3a",
+   "accent": "#a0ffa0",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control",
+    "size"
+   ],
+   "passive_id": "splitweight.passive",
+   "passive": "Each split halves size and raises plate weight. Use two simulated helpers at most.",
+   "visual_cue": "Stacked green squares.",
+   "acceptance_test": "Recombining removes every helper weight.",
+   "slots": {
+    "primary": {
+     "id": "splitweight.dense_jab",
+     "name": "Dense jab",
+     "slot": "primary",
+     "unlock_level": 64,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.splitweight.primary"
+    },
+    "travel": {
+     "id": "splitweight.clone_launch",
+     "name": "Clone launch",
+     "slot": "travel",
+     "unlock_level": 64,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.splitweight.travel"
+    },
+    "utility": {
+     "id": "splitweight.weigh_down_a_plate",
+     "name": "Weigh down a plate",
+     "slot": "utility",
+     "unlock_level": 65,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.splitweight.utility"
+    },
+    "secondary": {
+     "id": "splitweight.split_strike",
+     "name": "Split strike",
+     "slot": "secondary",
+     "unlock_level": 66,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.splitweight.secondary"
+    },
+    "burst": {
+     "id": "splitweight.density_drop",
+     "name": "Density drop",
+     "slot": "burst",
+     "unlock_level": 67,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.splitweight.burst"
+    }
+   }
+  },
+  {
+   "id": "hivenode",
+   "name": "Hivenode",
+   "level": 65,
+   "rig_family": "tiny",
+   "color": "#1a1a1a",
+   "accent": "#a03aff",
+   "scale": 0.45,
+   "camera_profile": "tiny",
+   "collision_profile": "tiny",
+   "filters": [
+    "energy",
+    "traversal"
+   ],
+   "passive_id": "hivenode.passive",
+   "passive": "Two nearby relay nodes enable full swarm strength. Distant members are visual copies only.",
+   "visual_cue": "Black crosses in a violet chain.",
+   "acceptance_test": "Destroying a node safely lowers any bridge rider.",
+   "slots": {
+    "primary": {
+     "id": "hivenode.node_spark",
+     "name": "Node spark",
+     "slot": "primary",
+     "unlock_level": 65,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.hivenode.primary"
+    },
+    "travel": {
+     "id": "hivenode.swarm_drift",
+     "name": "Swarm drift",
+     "slot": "travel",
+     "unlock_level": 65,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.hivenode.travel"
+    },
+    "utility": {
+     "id": "hivenode.join_a_swarm_bridge",
+     "name": "Join a swarm bridge",
+     "slot": "utility",
+     "unlock_level": 66,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.hivenode.utility"
+    },
+    "secondary": {
+     "id": "hivenode.link_pulse",
+     "name": "Link pulse",
+     "slot": "secondary",
+     "unlock_level": 67,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.hivenode.secondary"
+    },
+    "burst": {
+     "id": "hivenode.collective_strike",
+     "name": "Collective strike",
+     "slot": "burst",
+     "unlock_level": 68,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.hivenode.burst"
+    }
+   }
+  },
+  {
+   "id": "apex_howler",
+   "name": "Apex Howler",
+   "level": 66,
+   "rig_family": "quadruped",
+   "color": "#3a4a8a",
+   "accent": "#ff3a3a",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "quadruped",
+   "filters": [
+    "traversal",
+    "control"
+   ],
+   "passive_id": "apex_howler.passive",
+   "passive": "Track two trails and announce the nearer target. A tail strike interrupts shield recovery.",
+   "visual_cue": "Red double paw marks.",
+   "acceptance_test": "Removing the first target promotes the second trail.",
+   "slots": {
+    "primary": {
+     "id": "apex_howler.fang_rush",
+     "name": "Fang rush",
+     "slot": "primary",
+     "unlock_level": 66,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_howler.primary"
+    },
+    "travel": {
+     "id": "apex_howler.ridge_pounce",
+     "name": "Ridge pounce",
+     "slot": "travel",
+     "unlock_level": 66,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_howler.travel"
+    },
+    "utility": {
+     "id": "apex_howler.call_out_hidden_routes",
+     "name": "Call out hidden routes",
+     "slot": "utility",
+     "unlock_level": 67,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_howler.utility"
+    },
+    "secondary": {
+     "id": "apex_howler.spine_sweep",
+     "name": "Spine sweep",
+     "slot": "secondary",
+     "unlock_level": 68,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_howler.secondary"
+    },
+    "burst": {
+     "id": "apex_howler.predator_roar",
+     "name": "Predator roar",
+     "slot": "burst",
+     "unlock_level": 69,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_howler.burst"
+    }
+   }
+  },
+  {
+   "id": "apex_rollshell",
+   "name": "Apex Rollshell",
+   "level": 67,
+   "rig_family": "sphere",
+   "color": "#4a5a6a",
+   "accent": "#e0e0f0",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "sphere",
+   "filters": [
+    "rescue",
+    "traversal"
+   ],
+   "passive_id": "apex_rollshell.passive",
+   "passive": "Metal plates resist heavy hits. Retract spikes near evacuees and inside escort sockets.",
+   "visual_cue": "Silver sparks.",
+   "acceptance_test": "A reinforced lock opens after two distinct impacts.",
+   "slots": {
+    "primary": {
+     "id": "apex_rollshell.studded_bash",
+     "name": "Studded bash",
+     "slot": "primary",
+     "unlock_level": 67,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_rollshell.primary"
+    },
+    "travel": {
+     "id": "apex_rollshell.spiked_roll",
+     "name": "Spiked roll",
+     "slot": "travel",
+     "unlock_level": 67,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_rollshell.travel"
+    },
+    "utility": {
+     "id": "apex_rollshell.grind_reinforced_locks",
+     "name": "Grind reinforced locks",
+     "slot": "utility",
+     "unlock_level": 68,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_rollshell.utility"
+    },
+    "secondary": {
+     "id": "apex_rollshell.spike_rebound",
+     "name": "Spike rebound",
+     "slot": "secondary",
+     "unlock_level": 69,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_rollshell.secondary"
+    },
+    "burst": {
+     "id": "apex_rollshell.impact_storm",
+     "name": "Impact storm",
+     "slot": "burst",
+     "unlock_level": 70,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_rollshell.burst"
+    }
+   }
+  },
+  {
+   "id": "apex_bogflare",
+   "name": "Apex Bogflare",
+   "level": 68,
+   "rig_family": "humanoid",
+   "color": "#2a3a6a",
+   "accent": "#4ab0ff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "energy",
+    "rescue"
+   ],
+   "passive_id": "apex_bogflare.passive",
+   "passive": "Plant three timed pods. Chain reactions inherit the initiating cast and stop at three.",
+   "visual_cue": "Blue petals.",
+   "acceptance_test": "Triggering all pods cannot restart the chain.",
+   "slots": {
+    "primary": {
+     "id": "apex_bogflare.blue_fire_shot",
+     "name": "Blue fire shot",
+     "slot": "primary",
+     "unlock_level": 68,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_bogflare.primary"
+    },
+    "travel": {
+     "id": "apex_bogflare.root_vault",
+     "name": "Root vault",
+     "slot": "travel",
+     "unlock_level": 68,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_bogflare.travel"
+    },
+    "utility": {
+     "id": "apex_bogflare.grow_blast_cover",
+     "name": "Grow blast cover",
+     "slot": "utility",
+     "unlock_level": 69,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_bogflare.utility"
+    },
+    "secondary": {
+     "id": "apex_bogflare.seed_grenades",
+     "name": "Seed grenades",
+     "slot": "secondary",
+     "unlock_level": 70,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_bogflare.secondary"
+    },
+    "burst": {
+     "id": "apex_bogflare.volatile_bloom",
+     "name": "Volatile bloom",
+     "slot": "burst",
+     "unlock_level": 71,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_bogflare.burst"
+    }
+   }
+  },
+  {
+   "id": "apex_reverb",
+   "name": "Apex Reverb",
+   "level": 69,
+   "rig_family": "humanoid",
+   "color": "#2a4a8a",
+   "accent": "#ffffff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control",
+    "energy"
+   ],
+   "passive_id": "apex_reverb.passive",
+   "passive": "Deploy three emitters instead of clones. Each projects an aimed cone from a separate point.",
+   "visual_cue": "Blue ring triangles.",
+   "acceptance_test": "A target in all three cones respects the per-cast cap.",
+   "slots": {
+    "primary": {
+     "id": "apex_reverb.disc_pulse",
+     "name": "Disc pulse",
+     "slot": "primary",
+     "unlock_level": 69,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_reverb.primary"
+    },
+    "travel": {
+     "id": "apex_reverb.disc_flight",
+     "name": "Disc flight",
+     "slot": "travel",
+     "unlock_level": 69,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_reverb.travel"
+    },
+    "utility": {
+     "id": "apex_reverb.align_remote_emitters",
+     "name": "Align remote emitters",
+     "slot": "utility",
+     "unlock_level": 70,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_reverb.utility"
+    },
+    "secondary": {
+     "id": "apex_reverb.sonic_discs",
+     "name": "Sonic discs",
+     "slot": "secondary",
+     "unlock_level": 71,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_reverb.secondary"
+    },
+    "burst": {
+     "id": "apex_reverb.sonic_doom",
+     "name": "Sonic doom",
+     "slot": "burst",
+     "unlock_level": 72,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_reverb.burst"
+    }
+   }
+  },
+  {
+   "id": "apex_titanoth",
+   "name": "Apex Titanoth",
+   "level": 70,
+   "rig_family": "giant",
+   "color": "#3a3a4a",
+   "accent": "#5aff7a",
+   "scale": 1.6,
+   "camera_profile": "giant",
+   "collision_profile": "giant",
+   "filters": [
+    "size",
+    "energy"
+   ],
+   "passive_id": "apex_titanoth.passive",
+   "passive": "Lock up to four distinct targets. Reassign no missile after its original target disappears.",
+   "visual_cue": "Green lock diamonds.",
+   "acceptance_test": "A lost target causes a harmless airburst.",
+   "slots": {
+    "primary": {
+     "id": "apex_titanoth.arm_cannon",
+     "name": "Arm cannon",
+     "slot": "primary",
+     "unlock_level": 70,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_titanoth.primary"
+    },
+    "travel": {
+     "id": "apex_titanoth.heavy_bound",
+     "name": "Heavy bound",
+     "slot": "travel",
+     "unlock_level": 70,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_titanoth.travel"
+    },
+    "utility": {
+     "id": "apex_titanoth.shatter_armour",
+     "name": "Shatter armour",
+     "slot": "utility",
+     "unlock_level": 71,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_titanoth.utility"
+    },
+    "secondary": {
+     "id": "apex_titanoth.missile_fan",
+     "name": "Missile fan",
+     "slot": "secondary",
+     "unlock_level": 72,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_titanoth.secondary"
+    },
+    "burst": {
+     "id": "apex_titanoth.siege_volley",
+     "name": "Siege volley",
+     "slot": "burst",
+     "unlock_level": 73,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_titanoth.burst"
+    }
+   }
+  },
+  {
+   "id": "apex_webscamp",
+   "name": "Apex Webscamp",
+   "level": 71,
+   "rig_family": "giant",
+   "color": "#1a1a3a",
+   "accent": "#8a8aff",
+   "scale": 1.6,
+   "camera_profile": "giant",
+   "collision_profile": "giant",
+   "filters": [
+    "rescue",
+    "traversal"
+   ],
+   "passive_id": "apex_webscamp.passive",
+   "passive": "Hold two heavy targets in a shared sling. Stabilise the camera while climbing an overhang.",
+   "visual_cue": "Dark web spokes.",
+   "acceptance_test": "A broken anchor releases both targets safely.",
+   "slots": {
+    "primary": {
+     "id": "apex_webscamp.gorilla_slam",
+     "name": "Gorilla slam",
+     "slot": "primary",
+     "unlock_level": 71,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_webscamp.primary"
+    },
+    "travel": {
+     "id": "apex_webscamp.spider_climb",
+     "name": "Spider climb",
+     "slot": "travel",
+     "unlock_level": 71,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_webscamp.travel"
+    },
+    "utility": {
+     "id": "apex_webscamp.rig_a_freight_sling",
+     "name": "Rig a freight sling",
+     "slot": "utility",
+     "unlock_level": 72,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_webscamp.utility"
+    },
+    "secondary": {
+     "id": "apex_webscamp.mouth_web",
+     "name": "Mouth web",
+     "slot": "secondary",
+     "unlock_level": 73,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_webscamp.secondary"
+    },
+    "burst": {
+     "id": "apex_webscamp.web_crater",
+     "name": "Web crater",
+     "slot": "burst",
+     "unlock_level": 74,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_webscamp.burst"
+    }
+   }
+  },
+  {
+   "id": "apex_frostmoth",
+   "name": "Apex Frostmoth",
+   "level": 72,
+   "rig_family": "winged",
+   "color": "#4a2a4a",
+   "accent": "#3a8aff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "winged",
+   "filters": [
+    "energy",
+    "control"
+   ],
+   "passive_id": "apex_frostmoth.passive",
+   "passive": "Cold flame consumes a heat patch and leaves ice. Count one conversion per patch.",
+   "visual_cue": "Red rim with a blue core.",
+   "acceptance_test": "A converted vent stops damaging the party.",
+   "slots": {
+    "primary": {
+     "id": "apex_frostmoth.cold_flame",
+     "name": "Cold flame",
+     "slot": "primary",
+     "unlock_level": 72,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_frostmoth.primary"
+    },
+    "travel": {
+     "id": "apex_frostmoth.spectral_flight",
+     "name": "Spectral flight",
+     "slot": "travel",
+     "unlock_level": 72,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_frostmoth.travel"
+    },
+    "utility": {
+     "id": "apex_frostmoth.freeze_a_heat_vent",
+     "name": "Freeze a heat vent",
+     "slot": "utility",
+     "unlock_level": 73,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_frostmoth.utility"
+    },
+    "secondary": {
+     "id": "apex_frostmoth.frostfire_cone",
+     "name": "Frostfire cone",
+     "slot": "secondary",
+     "unlock_level": 74,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_frostmoth.secondary"
+    },
+    "burst": {
+     "id": "apex_frostmoth.frostfire_storm",
+     "name": "Frostfire storm",
+     "slot": "burst",
+     "unlock_level": 75,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_frostmoth.burst"
+    }
+   }
+  },
+  {
+   "id": "towerborn",
+   "name": "Towerborn",
+   "level": 73,
+   "rig_family": "giant",
+   "color": "#c83a2a",
+   "accent": "#ffffff",
+   "scale": 1.6,
+   "camera_profile": "giant",
+   "collision_profile": "giant",
+   "filters": [
+    "size",
+    "rescue"
+   ],
+   "passive_id": "towerborn.passive",
+   "passive": "Use a surveyed giant zone and simplified skyline. In streets, project the strike from a marked edge.",
+   "visual_cue": "Broad red arc.",
+   "acceptance_test": "Ending the mode restores the original camera and anchor.",
+   "slots": {
+    "primary": {
+     "id": "towerborn.titan_punch",
+     "name": "Titan punch",
+     "slot": "primary",
+     "unlock_level": 73,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.towerborn.primary"
+    },
+    "travel": {
+     "id": "towerborn.giant_stride",
+     "name": "Giant stride",
+     "slot": "travel",
+     "unlock_level": 73,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.towerborn.travel"
+    },
+    "utility": {
+     "id": "towerborn.lift_a_bridge_span",
+     "name": "Lift a bridge span",
+     "slot": "utility",
+     "unlock_level": 74,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.towerborn.utility"
+    },
+    "secondary": {
+     "id": "towerborn.cosmic_ray",
+     "name": "Cosmic ray",
+     "slot": "secondary",
+     "unlock_level": 75,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.towerborn.secondary"
+    },
+    "burst": {
+     "id": "towerborn.cosmic_sweep",
+     "name": "Cosmic sweep",
+     "slot": "burst",
+     "unlock_level": 76,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.towerborn.burst"
+    }
+   }
+  },
+  {
+   "id": "apex_towerborn",
+   "name": "Apex Towerborn",
+   "level": 74,
+   "rig_family": "giant",
+   "color": "#2a3a8a",
+   "accent": "#8ad0ff",
+   "scale": 1.6,
+   "camera_profile": "giant",
+   "collision_profile": "giant",
+   "filters": [
+    "size",
+    "energy"
+   ],
+   "passive_id": "apex_towerborn.passive",
+   "passive": "Use the same giant arena with a bounded flight ceiling. Ground mode stays available at all times.",
+   "visual_cue": "Blue orbital rings.",
+   "acceptance_test": "A ceiling hit preserves steering and never unloads the arena.",
+   "slots": {
+    "primary": {
+     "id": "apex_towerborn.colossal_fist",
+     "name": "Colossal fist",
+     "slot": "primary",
+     "unlock_level": 74,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_towerborn.primary"
+    },
+    "travel": {
+     "id": "apex_towerborn.giant_flight",
+     "name": "Giant flight",
+     "slot": "travel",
+     "unlock_level": 74,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_towerborn.travel"
+    },
+    "utility": {
+     "id": "apex_towerborn.brace_the_tower",
+     "name": "Brace the tower",
+     "slot": "utility",
+     "unlock_level": 75,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_towerborn.utility"
+    },
+    "secondary": {
+     "id": "apex_towerborn.cosmic_barrage",
+     "name": "Cosmic barrage",
+     "slot": "secondary",
+     "unlock_level": 76,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_towerborn.secondary"
+    },
+    "burst": {
+     "id": "apex_towerborn.orbital_beam",
+     "name": "Orbital beam",
+     "slot": "burst",
+     "unlock_level": 77,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.apex_towerborn.burst"
+    }
+   }
+  },
+  {
+   "id": "paradox",
+   "name": "Paradox",
+   "level": 75,
+   "rig_family": "humanoid",
+   "color": "#0a0a1a",
+   "accent": "#ffffff",
+   "scale": 1.0,
+   "camera_profile": "normal",
+   "collision_profile": "humanoid",
+   "filters": [
+    "control",
+    "rescue"
+   ],
+   "passive_id": "paradox.passive",
+   "passive": "Choose one bounded outcome per cast. Rebuild, disarm or rescue local targets. Protect permanent progress.",
+   "visual_cue": "Star-cut silhouette.",
+   "acceptance_test": "Rewriting a cleared encounter never grants another reward.",
+   "slots": {
+    "primary": {
+     "id": "paradox.reality_strike",
+     "name": "Reality strike",
+     "slot": "primary",
+     "unlock_level": 75,
+     "cost": 0,
+     "cooldown_s": 0.45,
+     "range_m": 22.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.paradox.primary"
+    },
+    "travel": {
+     "id": "paradox.blink",
+     "name": "Blink",
+     "slot": "travel",
+     "unlock_level": 75,
+     "cost": 0,
+     "cooldown_s": 0.0,
+     "range_m": 0.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.paradox.travel"
+    },
+    "utility": {
+     "id": "paradox.restore_a_landmark",
+     "name": "Restore a landmark",
+     "slot": "utility",
+     "unlock_level": 76,
+     "cost": 5,
+     "cooldown_s": 3.0,
+     "range_m": 8.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.paradox.utility"
+    },
+    "secondary": {
+     "id": "paradox.suspend_threats",
+     "name": "Suspend threats",
+     "slot": "secondary",
+     "unlock_level": 77,
+     "cost": 10,
+     "cooldown_s": 5.0,
+     "range_m": 5.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.paradox.secondary"
+    },
+    "burst": {
+     "id": "paradox.reality_rewrite",
+     "name": "Reality rewrite",
+     "slot": "burst",
+     "unlock_level": 78,
+     "cost": 25,
+     "cooldown_s": 20.0,
+     "range_m": 7.0,
+     "executor": "unimplemented",
+     "cue_id": "cue.paradox.burst"
+    }
+   }
+  }
+ ]
+}
