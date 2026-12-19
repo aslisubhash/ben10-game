@@ -11,8 +11,30 @@ const MUTED := Color("#9ab0b4")
 static var theme: Theme
 
 
+## The built-in font lacks the HUD symbols (warning, star, arrow, marker).
+## Desktop builds borrow them from system fonts; web builds have none, so a
+## bundled DejaVu Sans is chained as a fallback for every Control and Label3D.
+static func symbol_font() -> Font:
+	install_symbol_fallback()
+	return ThemeDB.fallback_font
+
+
+## Chain DejaVu Sans onto the engine's own default font, which every Control,
+## Label3D and draw_string call falls back to.
+static func install_symbol_fallback() -> void:
+	var fonts: Array[Font] = [ThemeDB.fallback_font]
+	var d := ThemeDB.get_default_theme()
+	if d and d.default_font:
+		fonts.append(d.default_font)
+	for f in fonts:
+		if f.fallbacks.is_empty():
+			f.fallbacks = [load("res://fonts/DejaVuSans.ttf") as Font]
+
+
 static func make_theme(text_scale: float) -> Theme:
+	install_symbol_fallback()
 	var t := Theme.new()
+	t.default_font = symbol_font()
 	t.default_font_size = int(17 * text_scale)
 	var panel := StyleBoxFlat.new()
 	panel.bg_color = BG

@@ -76,7 +76,7 @@ func _build() -> void:
 		var unlocked := GameState.form_unlocked(f["id"])
 		var n := UiKit.label(f["name"], 16, Color(f["accent"]) if unlocked else UiKit.MUTED)
 		v.add_child(n)
-		v.add_child(UiKit.label(("L%02d  %s" % [int(f["level"]), f["slots"]["primary"]["name"]]) if unlocked else "🔒 Level %d" % int(f["level"]), 12, UiKit.MUTED))
+		v.add_child(UiKit.label(("L%02d  %s" % [int(f["level"]), f["slots"]["primary"]["name"]]) if unlocked else "Locked · Level %d" % int(f["level"]), 12, UiKit.MUTED))
 		add_child(p)
 		_items.append({"id": f["id"], "node": p, "unlocked": unlocked})
 

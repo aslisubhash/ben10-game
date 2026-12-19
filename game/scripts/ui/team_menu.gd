@@ -71,7 +71,7 @@ func _rebuild() -> void:
 		row.add_theme_constant_override("separation", 12)
 		var info := VBoxContainer.new()
 		info.custom_minimum_size = Vector2(470, 0)
-		var title := "%s   %s" % [a["name"], "" if unlocked else "🔒 Level %d" % int(a["unlock_level"])]
+		var title := "%s   %s" % [a["name"], "" if unlocked else "Locked · Level %d" % int(a["unlock_level"])]
 		info.add_child(UiKit.label(title, 18, Color(a["accent"]) if unlocked else UiKit.MUTED))
 		var moves: Array = []
 		for m in a["moves"]:

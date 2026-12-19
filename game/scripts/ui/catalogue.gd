@@ -94,8 +94,8 @@ func _rebuild() -> void:
 		if _filter != "all" and not _filter in f.get("filters", []):
 			continue
 		var unlocked := GameState.form_unlocked(f["id"])
-		var pin := "📌 " if f["id"] in GameState.favourites else ""
-		var text := "%sL%02d  %s%s" % [pin, int(f["level"]), f["name"], "" if unlocked else "   🔒"]
+		var pin := "★ " if f["id"] in GameState.favourites else ""
+		var text := "%sL%02d  %s%s" % [pin, int(f["level"]), f["name"], "" if unlocked else "   (locked)"]
 		var b := UiKit.button(text, func() -> void:
 			_selected = f["id"]
 			_show(f["id"]))
@@ -121,7 +121,7 @@ func _show(fid: String) -> void:
 		var state := "Ready"
 		var col := "#b8f24a"
 		if lv < int(ab["unlock_level"]):
-			state = "🔒 L%d" % int(ab["unlock_level"])
+			state = "Locked · L%d" % int(ab["unlock_level"])
 			col = "#9ab0b4"
 			if next_move == "":
 				next_move = "%s at level %d" % [ab["name"], int(ab["unlock_level"])]

@@ -18,6 +18,22 @@ godot --path game
 The first launch imports the project. Start **New game**, watch or skip the
 prologue, then follow the objective panel at the top right.
 
+## Web build
+
+The game also runs in a browser (single-threaded Web export). You need the
+Godot 4.8 Web export template (`web_nothreads_release.zip`) installed:
+
+```bash
+godot --headless --path game --export-release "Web" ../builds/web/index.html
+```
+
+```bash
+python3 tools/package_web.py builds/web
+```
+
+The second step wraps `index.pck` into `index.pck.js` for hosts that refuse
+`.pck` files. Click the game once to capture the mouse for camera look.
+
 ## Controls
 
 | Action | Keyboard and mouse |

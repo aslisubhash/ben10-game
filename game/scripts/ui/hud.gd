@@ -277,7 +277,7 @@ func _process(delta: float) -> void:
 		var state := "Ready"
 		var col := UiKit.ACCENT
 		if not GameState.ability_unlocked(ab):
-			state = "🔒 Level %d" % int(ab["unlock_level"])
+			state = "Locked · Level %d" % int(ab["unlock_level"])
 			col = UiKit.MUTED
 		elif not Content.is_implemented(ab):
 			state = "✕ Not yet playable"
@@ -285,7 +285,7 @@ func _process(delta: float) -> void:
 		else:
 			var cd := float(p.cooldowns.get(p.runner.cooldown_key(ab), 0.0))
 			if cd > 0.05:
-				state = "⏱ %.1f s" % cd
+				state = "Cooldown %.1f s" % cd
 				col = UiKit.WARN
 			elif p.runner.cost_of(ab) > 0.0:
 				state = "Ready · %d charge" % int(p.runner.cost_of(ab))
@@ -309,7 +309,7 @@ func _process(delta: float) -> void:
 
 	# Race timer.
 	if world.race.running:
-		_race.text = ("⏱ %.1f" % world.race.time_left) if world.race.timed else "Checkpoint %d/3" % world.race.next_gate
+		_race.text = ("Time %.1f s" % world.race.time_left) if world.race.timed else "Checkpoint %d/3" % world.race.next_gate
 	else:
 		_race.text = ""
 	if _banner_t > 0.0:
